@@ -1,0 +1,20 @@
+# Open items
+
+Questions these notes have asked, as of 2026-12-30, and where each stands. "Lean" means a file in this
+folder proves it. "Read" means the source was read and nothing was compiled. An answer by reading is
+not a result.
+
+| # | Question | State |
+| --- | --- | --- |
+| 1 | Can a `HeightedPlaceSystem` satisfying `In` have height zero everywhere? | Open. Reduced, in Lean, to one statement these notes could not find in the library in either form. For `I : W.In S`, `W.ht` is identically zero iff every `I.sub X` is `Neutral` (`ZeroHeightIn.lean`). So the question is whether some element of the image of `sub` is not neutral, or all of them are neutral. One sufficient condition for the first is in `ZeroHeightRound3.lean` (`exists_ht_ne_zero_of_gain`): for pairwise disjoint effective divisors, a subsheaf of the marked sheaf that strictly beats every neutral subobject. As far as these notes could find, the library as published proves neither form; what was read of it has upper bounds on these heights and no lower bound on the image of `sub`. That search covered a small part of the library. |
+| 2 | `ZeroHeight.lean` covers flags whose steps all have height zero. Are the derived flags that the lattice statement compares of that kind when their inputs are? | Closed, Lean: `DerivedFlagsClosed.lean`. The quotient flags and the coefficient flags are zero-height in every `HeightedPlaceSystem`, `move` and `oplus` preserve zero height, and if `W.ht` is identically zero then fibre and generic `IsLattice`, `Bdd` and `Vec` agree for all boxes (for finitely generated modules). |
+| 3 | Which fields of `Grand.Shtukas n` does the proof of `Grand.riemannHypothesis_of_shtukas` use, and how? | Answered by reading only. The proof was read to use all four fields: `signed` (a sign inequality on intersection numbers), `places`, `act` and `exceptional`. Nothing was compiled for this, and the lemmas under the final contradiction were read at the level of their statements. |
+| 4 | A short stand-alone file stating how `leg₂` relates to `leg₁` in `Grand.Sht`, and how `linearGL n` acts on each. | Closed, Lean: `LegRelation.lean`, and `LegsDiffer.lean` for the fact that the two legs are different maps. |
+| 5 | For each property that Scholze's note "Shtukas over Spec(Z): Ein Jugendtraum" asks of shtukas over Spec ℤ, which statement of this library is nearest, if any? | Answered: `WISHLIST.md`, 22 items. The classification is by reading; the page says which rows have a Lean file. |
+| 6 | Can one Lean structure that follows Definition 2.5 of that note clause by clause be inhabited from this library's own definitions? If not, which clause cannot be filled? | Answered for the encoding tried: no term was constructed. See `CANDIDATE.md`. From `Grand.Sht` the legs are filled; the encoding tried states the rest on a product object and did not construct one. The library's `SquareField` and `Joined` were not tried. From the lattice statement a bundle and a Frobenius condition at every good prime are filled and there are no legs. The encoding is this folder's own and has not been validated. |
+| 7 | The dependency table has no column for the classical local objects `ArthurParameters.Ambient.Shtuka` and `ArthurParameters.Carrier.Shtuka`. | Not measured. |
+| 8 | The pass behind `DEPENDENCIES.md` ended with pending constants. Whether that affects any count is not established. | Open. |
+| 9 | `COMPARISON.md` covers four shtuka-named objects. `Results/Clauses/Defs/Shtuka.lean` defines another. | Read at the level of its statement. It is `MainClauses.Defs.Shtuka`: a structure valued in lattices of `TensorPowers`, with no Frobenius field. `Row08_ShtukaDefinitions.lean` checks that it and `MainClauses.Defs.St_shtuka_rank` exist. It has not been added to `COMPARISON.md`. |
+| 10 | How the synthetic product with Frobenius graphs in OpenAI's Lean release compares with `Grand.Sht`. | Answered by reading only: `OPENAI-COMPARISON.md`. The two are different kinds of object, and neither release contains a construction relating them. |
+
+Nothing in this list is a claim that a statement of the library is wrong or without content.
