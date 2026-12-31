@@ -1,0 +1,60 @@
+namespace Height238
+noncomputable section
+set_option autoImplicit false
+set_option maxHeartbeats 4000000
+open ShtukaTheory ShtukaTheory.ModelOverPrimes
+open GaussianFoundations (Lin World Bdl ht Neutral)
+open scoped ENNReal FiniteCoverTheory.Flags
+
+/-- Strengthen the official headline at exactly the same witnesses. -/
+theorem headline_image :
+    ∃ (_ : NoisesExist) (B : AbelianMotives.Base) (S : Sites B.zones.D)
+      (W : HeightedPlaceSystem) (I : W.In S),
+      Scaling.TheoremC W ∧ Statement.RepresentationHasShtuka W ∧
+      LangTheoremOverIntegers W ∧ (∀ m : Positive.Motive, m.IsPositive W) ∧
+      RobustImage (W := W) I.toIn B.zones.hn ∧
+      ∃ Ω : Type, Finite Ω ∧ Nonempty Ω ∧
+        ∃ X : W.L Ω, Bdl (I.sub X) ∧ 0 < ht (I.sub X) ∧ ¬ Neutral (I.sub X) := by
+  obtain ⟨n, B, S, W, ⟨I⟩, c, d, e, p⟩ := AbelianMotives.shtukas
+  exact ⟨n, B, S, W, I, c, d, e, p,
+    robust_of_D (W := W) I.toIn B.zones.hn (fun {_} => I.ht_eq) (fun {_} {_} => I.hn_eq) d,
+    image_of_D (W := W) I.toIn (fun {_} => I.ht_eq) d⟩
+
+set_option backward.isDefEq.respectTransparency false
+
+/-- Keep an arbitrary J. Use only the first half of the project’s proof of
+Base.exists_placeSystem_scaling_counts and choose the extension explicitly. -/
+theorem realise_in_base (B : AbelianMotives.Base) {T : ShtukaTheory.System}
+    (J : T.In B.L) : HasRealisation J B.zones.hn := by
+  obtain ⟨Q, q, st⟩ := B.tied.hasTables.hasStages
+  obtain ⟨S, s⟩ := exists_sites B.zones.D (P := Q) ((ae_allPlaces B.zones.D).1 q)
+  let V := ShtukaTheory.Model.world (Z := B.zones) J S
+  let K : V.In S := ShtukaTheory.Model.modelInCategory (Z := B.zones) J S
+  let _ : V.HasScaling := (st S s V K).hasScaling
+  refine ⟨V, inferInstance, rfl, ?_⟩
+  exact ⟨(fun {_} => K.ht_eq), (fun {_} {_} => K.hn_eq)⟩
+
+/-- Here S can be the original sites. The new readings were only
+used to obtain a witness for the unchanged ambient HN operator. -/
+theorem any_sites_in_base (B : AbelianMotives.Base) {S : Sites B.zones.D}
+    {W : HeightedPlaceSystem} (I : W.In S) :
+    FiniteGain W ∧ RobustImage (W := W) I.toIn B.zones.hn :=
+  change_places (W := W) B.zones.hn I.toIn (fun {_} => I.ht_eq)
+    (fun {_} {_} => I.hn_eq) (realise_in_base B I.toIn)
+
+/-- For the Gaussian system, keep the given G through the choice of places. -/
+theorem canonical_generic_image (B : AbelianMotives.Base)
+    {C : GaussianFoundations.Constants B.L} (G : FiniteCoverTheory.Entropy.Gauss C) :
+    ∃ Ω : Type, Finite Ω ∧ Nonempty Ω ∧
+      ∃ X : (FiniteCoverTheory.Systems.Frame.generic B.L).Space G Ω,
+        Bdl (ShtukaTheory.Generic.sub X) ∧ 0 < ht (ShtukaTheory.Generic.sub X) ∧
+        ¬ Neutral (ShtukaTheory.Generic.sub X) := by
+  let J := insideGeneric G
+  exact image_gain J B.zones.hn (from_realisation J B.zones.hn (realise_in_base B J))
+
+#print axioms headline_image
+#print axioms realise_in_base
+#print axioms any_sites_in_base
+#print axioms canonical_generic_image
+end
+end Height238

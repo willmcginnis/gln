@@ -1,0 +1,18 @@
+Height geometry in GLN
+
+This independent contribution to the discussion of constantterm/gln issue 238
+was prepared with OpenAI Codex. The contributed Lean files and research notes
+are distributed under the Apache License, Version 2.0.
+
+The upstream directory contains an unmodified subset of constantterm/gln,
+revision 9924a353b78b2920c20fdf585ae0e302d6206451, under Apache-2.0.
+https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451
+
+The tools/ReplayProject.lean checker is adapted from LeanChecker.lean by
+Kim Morrison and Sebastian Ullrich (Lean 4, Apache-2.0). It replays the
+project part of an import graph over a Mathlib environment.
+https://github.com/leanprover/lean4/tree/v4.34.1
+
+Mathlib is a separate dependency. Its source revision is recorded in
+sources.json. All references to GLN and Lean identify the projects used.
+This publication does not imply endorsement by their authors.
