@@ -50,7 +50,8 @@ The Lean and its comments were written by AI models (Claude). No number theorist
 These paragraphs are about the files at the top level of this folder. `Contributed/` holds other people's files, each
 folder with its author and source, and with its licence where one was supplied (one folder has none and is marked
 licence request pending). Two of those files are also carried with one line changed by us, in `patched-by-us/`, and
-`ours-on-top/` holds seven Lean files of ours; `CONTRIBUTED.md` says what was compiled here.
+`ours-on-top/` holds eight Lean files of ours; `CONTRIBUTED.md` records the contributed-file checks, and
+`Contributed/ours-on-top/README.md` also records the `OnePrime.lean` joint compile.
 The notes are not by, and not endorsed by, the author of the library. Some file headers use working labels
 ("round 2", "direction (A)", "item 4") from the order in which the files were written; the tables below
 say what each file proves. `DerivedFlagsClosed.lean` mentions an earlier draft, `DerivedFlags.lean`,
@@ -143,7 +144,8 @@ By reading and by measurement, not by proof, except where a page cites a Lean fi
 - `DEPENDENCIES.md` and `dependencies.tsv`: for each of the 29 `Results.*` theorems, which of these
   objects one pass over the kernel export detected in its dependency closure.
 - `COMPARISON.md`: the shtuka-named objects in its four columns set against the ingredients of Scholze's Definition 2.5
-  (`MainClauses.Defs.Shtuka` is not among them; `OPEN-ITEMS.md` item 9).
+  (`MainClauses.Defs.Shtuka` is not among them; `OPEN-ITEMS.md` item 9). Its last sections read
+  OpenAI's "arithmetic tensor curve" series and one shtuka-named object of its Lean, and report one joint compile.
 - `CANDIDATE.md`: the attempt to put the clauses of Definition 2.5 on one object.
 - `WISHLIST.md`: the properties Scholze's notes ask of shtukas over Spec(Z), each set against the
   nearest statement of this library.
@@ -161,7 +163,8 @@ By reading and by measurement, not by proof, except where a page cites a Lean fi
 
 The notes these pages compare against: Peter Scholze, "Shtukas over Spec(Z): Ein Jugendtraum", lecture notes for a
 course in winter 2026/27, https://people.mpim-bonn.mpg.de/scholze/Jugendtraum.pdf . The version read here was last
-modified 2026-12-29 and has SHA-256 `6d7e95abfee8d1224ce0c8243555dfe02827fadfaea371e49f58841913e226a0`. The notes are
+modified 2026-12-29 and has SHA-256 `6d7e95abfee8d1224ce0c8243555dfe02827fadfaea371e49f58841913e226a0`; the file served
+on 2027-01-01 has the same SHA-256. The notes are
 for an ongoing course and may change. Internet Archive snapshot of 2026-12-29 (snapshot not byte-compared by us):
 https://web.archive.org/web/20261229194954/https://people.mpim-bonn.mpg.de/scholze/Jugendtraum.pdf
 

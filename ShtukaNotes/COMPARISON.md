@@ -6,6 +6,14 @@ characteristic. The definition specifies legs, a vector bundle and a Frobenius i
 legs, all over a base scheme. The notes discuss the moduli space of such objects and its cohomology
 separately. They present a theory over Spec(Z) as a dream that the author cannot currently construct.
 
+Two public statements by the notes' author concern this library. Footnote 6 of the notes (the file served on
+2027-01-01, unchanged since the version described in `README.md`) says that a proposed definition of shtukas over
+Spec(Z) has appeared, points to this library, and says its relation to the course is "not clear to me". The same
+author's MathOverflow answer https://mathoverflow.net/a/519575 (posted 2026-12-10, last edited 2026-12-29 10:05 UTC)
+says that, as far as its author understood L. Alpöge, "absolute shtuka" means the hypothetical object that the answer
+calls a shtuka over Spec(Z); its edit dated 29.12.26 says the announced definition seems to be in this library's repository and that
+that, after also linking the lecture notes, the relation, if any, "remains unclear to me". Neither statement is about this folder.
+
 This table asks how much of each of these the library's shtuka-named objects have. The first four rows
 are the parts of the definition; the last row is the moduli space and cohomology. Each cell is yes,
 partly or no, with the basis: **Lean** means a theorem in this folder, **read** means the definitions
@@ -89,21 +97,29 @@ curve" (edition of 2026-12-30, https://github.com/openai/math at commit `a2bbc6f
 issues 289 and 290. It takes Cartesian powers of its curve so that the flow can act on one factor while the other is
 fixed, it cites Scholze's notes, and it states that a local comparison with the space Scholze proposes remains open. The
 repository's `lean/formalization.yaml` lists eleven papers of the series, paper I among them, as having a formalized main
-result, with Lean under `lean/OAI/NumberTheory/Langlands/`; we have compiled none of that Lean, and the next section says which of its files we read. A search of the
+result, with Lean under `lean/OAI/NumberTheory/Langlands/`; we compiled only the 61 modules under `ArithmeticShtuka.lean`, for the test at the end of the next section, which also says which of its files we read. A search of the
 library's tracked files at 9924a353 for the series title and for `openai/math` found no mention. The next section reads one of its Lean
 objects against the table above.
 
 This page was written by AI models (Claude). No number theorist has read it. It is not by, and not
 endorsed by, the author of the library or the author of the notes.
 
-## A shtuka-named object in another Lean development (read, not compiled)
+## A shtuka-named object in another Lean development (read; 61 modules compiled)
 
 OpenAI's Lean for its "arithmetic tensor curve" series (https://github.com/openai/math at commit `a2bbc6fd`,
 folder `lean/OAI/NumberTheory/Langlands/`, Lean 4.34.1, the same Mathlib revision as this library) defines
 `OAI.NumberTheory.Langlands.ArithmeticShtukas.Shtuka` (`ArithmeticShtukas/Shtuka.lean`) and its specialization
 `ArithmeticShtuka F p w` (`ArithmeticShtukas/ArithmeticShtuka.lean`). We read those two files, the definitions
-they rest on, and one calibration file; we compiled nothing, and that repository's catalogue gives its overall review status as
-`unchecked`. Against the rows of the table above:
+they rest on, one calibration file, part of `FundamentalCurve/Tower/ProductTower.lean` and `ProductBasic.lean`,
+`WireSys/RightAct/Family.lean`, `ArithmeticShtukas/Header.lean` with the files it is proved from at the level of their
+statements and headers, and `FundamentalCurve/HeightFacts.lean`; apart from those 61 modules we compiled none of it, and that repository's catalogue
+gives its overall review status as `unchecked`. Independently, A. Sutherland's public page
+https://math.mit.edu/~drew/arithmetic-tensor-curve (as last updated 2027-01-01 16:55 UTC) reports that all 88 of its
+checks passed for the series' eleven comparator challenges at commit `a2bbc6fd79ca`. The page says that whether the
+challenge statements say what the papers claim is a question it does not address, and that this library's statements
+use definitions of their own which it has not compared with those. Those checks are of the eleven headline theorems with everything
+they depend on; we did not establish which of the definitions read here are among those dependencies. (`OPENAI-COMPARISON.md` in this folder reads a different, earlier OpenAI release, at
+commit `0364b3e06d1c`.) Against the rows of the table at the top of this page:
 
 | Ingredient | `ArithmeticShtukas.Shtuka` (OpenAI; read) |
 | --- | --- |
@@ -113,11 +129,52 @@ they rest on, and one calibration file; we compiled nothing, and that repository
 | Varies over a base | partly: chains of lattices form a functor on `k`-algebras (`chain p k w : Space k`); the shtuka with its return is defined for a perfect field only, and the calibration file says it "only concerns field points". |
 | Beyond the definition: a moduli space with cohomology | not examined. |
 
-So this object has what `Grand.Sht` lacks, an isomorphism with a Frobenius pullback, and lacks what the dream
+So this object has what `Grand.Sht` lacks, an isomorphism with a Frobenius pullback (the library's own local objects,
+in the last column of the table at the top of this page, carry Frobenius constraints of their kind; we have not
+compared them with this one), and lacks what the dream
 asks for: it lives at one prime, its Frobenius permutes the factors together (elsewhere that Lean has a
 single-axis action of time and a compact group on a product system, `FundamentalCurve.Tower.actionAt` in
 `FundamentalCurve/Tower/ProductTower.lean`, which we have not related to this object), and nothing in what we read places it over the integers. The released papers, where we searched
-them, use the word for cited work (function-field and local shtukas, and Scholze's proposal); the guide recalls that for
-these "partial Frobenius moves one leg at a time" and then translates lattice modifications at a prime instead;
+them, use the word for cited work (function-field and local shtukas, and Scholze's proposal); the guide recalls, in
+describing proofs over function fields, that for a shtuka with several legs "partial Frobenius moves one leg at a
+time", and then translates lattice modifications at a prime instead;
 the label the Lean header cites, `def:shtuka`, does not occur in the released TeX. We have not compared it
 with `Grand.Sht` beyond this table.
+
+By reading only: the folder's headline statement is `ArithmeticShtukas.SolutionExists`
+(`ArithmeticShtukas/Header.lean`, headed "Theorem 1.1.3"). For a unitary cusp form of rank n over a number field and a
+twist `s`, it says there is a continuous function `m` on an n-fold product of the field's motion group (`Fin n → ZF`;
+the group is time times an open subgroup of a compact group), with `m 1 = 1`, such that for every Lie quotient of the
+compact group, all but finitely many rational primes and every place `v` above them, each Frobenius element (an
+element at time `log q` in a stabilizer over `v`) has a lift `f` with the same image in that quotient for which the
+sum over the n coordinates of the translates of `m` by `f ^ a` in one coordinate equals a power sum of twisted Satake
+roots times `m`. This is the statement nearest a partial Frobenius that we found. It is an identity for a function on
+a product of groups, not a map on a bundle, and it is stated over the curve's towers; our search found the `Shtuka`
+structure referenced in four files (its definition, its specialization and two calibration files), and we did not
+establish whether the proof of `SolutionExists` uses it. The folder's headers cite an internal "Paper 5"; by topic the
+released paper is most likely VII (our inference, medium to high confidence; the internal labels do not occur in the
+released TeX).
+
+By reading only: products of the curve with itself are in that Lean as an axiomatized family
+(`WireSys.RightAct.Family` with its laws `Family.Valid`; for towers the laws appear as `ProductLaws.product_valid`,
+and we read the statement of a proof in `FundamentalCurve/BuildProof.lean`, not the proof). The family has one system
+per finite set of axes, an embedding `axis j` of the one-axis system for each axis, and an action of one copy of the
+motion group per axis; `act_axis` says the action moves axis `j` by its own coordinate, `rank_law` gives the rank of a
+meet across axes as an infimum over translates, and with a single axis `axis` is onto (`Tower.axis_surjective`). A
+site `pow n` is described as the n-th power of the curve; we did not establish how it relates to that family. Against
+the `TwoFactor` of upstream issue 290: the two embeddings, the two-parameter action and its four laws have
+counterparts, for wire systems and not for sited fields; generation holds "up to attainment"; `Family.Valid` has no law named like
+`meet` or `agree`; for towers, `ProductLaws.reindex_iff` (with an empty index set) looks like the nearest statement, which
+we have not worked out. For `HeightOnBothCopies` we found no height on the two-axis product that restricts to the height
+on each axis. What we found is a packaged statement, `HeightFacts.Hilbert.pairing`: the real part of an inner product
+of two vectors equals half the difference between a degree-type quantity `q` of a joint family on two sets of marks
+and the same quantity for its two parts. We did not look for its proof and have not compared it with `ht`.
+
+Compiled, ours (`Contributed/ours-on-top/OnePrime.lean`): the 61 modules under `ArithmeticShtuka.lean` compile
+unmodified and can be imported in one file with the parts of this library used here, and a degree-one
+prime of the library's field gives one of that development's factors, fixed by its Frobenius permutation. The same file
+states, as a structure with nothing constructed, what a map from leg bundles of `Grand.Sht` at a prime to its
+`Shtuka.Raw` would need: Witt-vector lattices attached to each leg bundle on which the library's flow at time `log p`
+is its Frobenius pullback up to gauge. The constant lattice satisfies that trivially, so the open part is a lattice
+that depends on the bundle; we found no candidate for one in the library. The folder's README there gives the build
+line.

@@ -1,6 +1,8 @@
 # Ours, on top of contributed files
 
-Seven short files of ours. Six import contributed modules unchanged; `GapConj.lean` imports only the library.
+Eight short files of ours. Six import contributed modules unchanged; `GapConj.lean` imports only the library;
+`OnePrime.lean` imports the library, `ShtukaNotes/FlowBundles.lean` and a Lean development that is not this library
+and is not carried here.
 
 - `BaseNonzero.lean`: `ours_in_base_ne_zero`. For every `B : AbelianMotives.Base`, zones `Z'` of `B.L`, sites `S` over
   `Z'.D`, system `W` and `I : W.In S`, some element of `W` has nonzero height. It is the case `q = 1/2`, `t = 1` of
@@ -42,13 +44,29 @@ Seven short files of ours. Six import contributed modules unchanged; `GapConj.le
   It imports one library module and no contributed file. Posted in our reply
   https://github.com/constantterm/gln/issues/277#issuecomment-8285731087 .
 
-The three files added last were compiled here in one automated run and once more by us, each with
+`ThetaReturn.lean`, `MarkedLegs.lean` and `GapConj.lean` were compiled here in one automated run and once more by us, each with
 `-DsynthInstance.maxHeartbeats=400000`: no errors; every axiom report lists the same three axioms. For `ThetaReturn.lean`
 and `MarkedLegs.lean`, `LEAN_PATH` needs, in this order before the library's own entries, the folder holding
 `ShtukaNotes/FlowBundles.olean` and the folder holding the 13 compiled GLN-ATC-Bridges modules (compile those first, in
 the order given in `../../CONTRIBUTED.md`, each with `lean -o <File>.olean <File>.lean` and no option). `GapConj.lean`
 needs only the library module it imports, `GaussianModel.FormsAsCovers.Cover.ClassField.Square`; the build line in
 `../../README.md` does not cover that module, so compile it first.
+
+`OnePrime.lean` (added 2027-01-01) is a joint test with OpenAI's Lean (https://github.com/openai/math at commit
+`a2bbc6fd`, folder `lean/`; Lean 4.34.1 and the same Mathlib revision as this library). It imports
+`OAI.NumberTheory.Langlands.ArithmeticShtukas.ArithmeticShtuka`, whose import closure inside that repository is 61
+modules; we compiled those 61 unmodified and put their folder on `LEAN_PATH` beside the folder holding
+`ShtukaNotes/FlowBundles.olean`. None of that Lean is carried here. Compiled in one automated run and once more by us,
+with `-DautoImplicit=false -DsynthInstance.maxHeartbeats=400000`: no errors, and the five axiom reports list the same
+three axioms. What it contains: `embOfPrime`, which sends a degree-one prime `FPrime (Fld n)` of the library to one of
+that development's factors `ReturnEmb (Fld n) p`; `returnPerm_embOfHom`, that such a factor is fixed by its Frobenius
+permutation of the factors; `laurent_nontrivial`, a fact about its ring that the first needs; a structure `AtPrime`
+whose fields are what a map from leg bundles to its `Shtuka.Raw` would need (a tuple of Witt-vector lattices for each
+leg bundle, a gauge, and the equation that the library's flow at time `log p` is its Frobenius pullback up to that
+gauge), none of them constructed; `AtPrime.toRaw`, that given such data every chain of modifications from the lattice
+of the flowed bundle to the lattice of the bundle is a `Shtuka.Raw`; and `AtPrime.trivial`, that the constant standard
+lattice with trivial gauge satisfies `AtPrime`, so the structure does not by itself require dependence on the bundle. We found no candidate in the library for a
+lattice that depends on the bundle.
 
 To check one, compile the imported files first so that Lean can find them (`lean -o <File>.olean <File>.lean` with the
 folder on `LEAN_PATH`, inside `lake env` at the repository root), then the file itself. `ProjectNative238.lean` needs

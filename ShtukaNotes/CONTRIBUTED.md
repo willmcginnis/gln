@@ -1,7 +1,8 @@
 # Contributed results
 
 Results that other people posted on upstream issues 238, 277, 289 and 290, all opened from these notes, with what was
-checked here. The last entry is about issue 235, which was not opened from these notes. Nothing on this page is ours unless it
+checked here. The last entry is about issue 235, which was not opened from these notes. One entry (liuboyangaa) is a
+repository that was not posted on an upstream issue. Nothing on this page is ours unless it
 says so.
 
 Upstream threads opened from these notes, all on https://github.com/constantterm/gln : issue 238 (zero height under
@@ -18,7 +19,9 @@ Frobenius on each should satisfy (item 16 of `OPEN-ITEMS.md`). A comment of ours
 section below) and on issue 291 (https://github.com/constantterm/gln/issues/291#issuecomment-8285733236 , answering
 https://github.com/constantterm/gln/issues/291#issuecomment-8281083075 : the `ShtukasOverIntegers` row of
 `DEPENDENCIES.md` is a name pattern that matched nothing, and the table does not show that the headline's objects are
-unused).
+unused). A further comment of ours on issue 290 (2027-01-01 17:05 UTC,
+https://github.com/constantterm/gln/issues/290#issuecomment-8286282891 ) describes, by reading only, the shtuka-named
+object and the single-axis action in OpenAI's Lean and asks two questions (see `COMPARISON.md`).
 
 Each statement is marked:
 
@@ -40,14 +43,14 @@ Who ran what. A "reviewer run" is a separate automated run on the same machine. 
 reviewer run and then again by us, with the same result: the native tests of the three follow-up archives (`Bridge238`,
 `Dichotomy238`, `ProjectNative238`, `OtherSide277`, `SLCheck`, `SLNative`, `AreaSquare`), asystemoffields' 18 modules,
 and every other file named on this page that uses the library except the two that follow, the files of the
-GLN-ATC-Bridges section and the files of the last section (issue 235), whose checks are stated in those sections; manuel-84's seven modules
+GLN-ATC-Bridges section, the file named in the liuboyangaa section (read, not compiled) and the files of the last section (issue 235), whose checks are stated in those sections; manuel-84's seven modules
 were also compiled by us. Compiled by us only: `BaseNonzero.lean`, and `ZeroExampleBridge.lean` as a file (its theorem
 was also compiled inside a check file of ours). Compiled in one reviewer run only, not rerun by us: the
 grouped modules of itzikgolo's four archives (23, 11, 15 and 6 modules) and the second target of asystemoffields'
 repository. An "automated run" below is likewise a separate run on the same machine, not by us: `TwoFlows.lean` was
 compiled in two automated runs and once more when this version was assembled, and Yamaguchi's file (the section before the last) in
 one automated run only. itzikgolo's 13 GLN-ATC-Bridges modules were compiled in one automated run only; `ThetaReturn.lean`,
-`MarkedLegs.lean` and `GapConj.lean` of `ours-on-top/` in one automated run and once more by us.
+`MarkedLegs.lean`, `GapConj.lean` and `OnePrime.lean` of `ours-on-top/` in one automated run and once more by us.
 
 The third-party files carried in `Contributed/` are unmodified copies, except the two in `patched-by-us/`. Each author's
 folder has a `SOURCE.md` and the author's licence, except manuel-84's, which had none (licence request pending).
@@ -259,6 +262,21 @@ earlier files (section above) is still pending.
   unramified prime 5 the identity has probability 1 under `μ_2` and 1/3 under `μ_1 * μ_1`; at the ramified prime 23 the
   two probabilities are 1/2 and 1/3.
 - Not compiled: the dossier's Lean modules. Its scripts were not run.
+
+## liuboyangaa: arithmetic return comparison (a repository, not posted on an upstream issue; 2027-01-01). Linked, not carried
+
+Source: https://github.com/liuboyangaa/arithmetic-return-comparison at commit `c2558122` (2027-01-01 15:35 UTC).
+Nothing carried: the repository declares no licence. Read, not compiled: we read its README, its verification record
+and `Gaussian/Main.lean`.
+
+- What it is about: Lean that imports this library and compares return groups at a prime between the library's
+  Gaussian arithmetic curve and a marked datum with period `log p` that models the curve of OpenAI's "The arithmetic
+  tensor curve" (`gaussian_return`, `compare_at_prime`, under the library's `Matches`). Its README says the
+  tensor-curve inputs are read from the paper and that "Full geometric equivalence remains open here."
+- Their claim: strict builds with Lean 4.34.1, with 148 of 148 dependency reports for the standalone part and 903 of
+  903 for the modules that import this library, listing only `propext`, `Classical.choice`, `Quot.sound`. Its verification record says a fresh download of the dependencies on a second
+  machine has not been tested.
+- It does not mention `Grand.Sht`, the legs or the `TwoFactor` of issue 290, in the files we read.
 
 ## Natsuki Yamaguchi (GitHub `CYBELYSIA`, Copull.ai): a conditional threshold lemma (issue 238, 2026-12-31 23:10 UTC). Linked, not carried
 
