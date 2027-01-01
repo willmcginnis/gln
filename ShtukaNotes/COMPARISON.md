@@ -84,14 +84,40 @@ compares its objects with this library's.
 
 ## A paper series by OpenAI
 
-Read, not checked, and read selectively (the series guide and parts of paper I): OpenAI's "The arithmetic tensor
+Read, not checked, and read selectively (the series guide, parts of paper I, and word searches of the other papers): OpenAI's "The arithmetic tensor
 curve" (edition of 2026-12-30, https://github.com/openai/math at commit `a2bbc6fd`) is cited by two commenters on upstream
 issues 289 and 290. It takes Cartesian powers of its curve so that the flow can act on one factor while the other is
 fixed, it cites Scholze's notes, and it states that a local comparison with the space Scholze proposes remains open. The
 repository's `lean/formalization.yaml` lists eleven papers of the series, paper I among them, as having a formalized main
-result, with Lean under `lean/OAI/NumberTheory/Langlands/`; we have not read or compiled that Lean. A search of the
-library's tracked files at 9924a353 for the series title and for `openai/math` found no mention. Nothing on this page compares its objects with
-this library's.
+result, with Lean under `lean/OAI/NumberTheory/Langlands/`; we have compiled none of that Lean, and the next section says which of its files we read. A search of the
+library's tracked files at 9924a353 for the series title and for `openai/math` found no mention. The next section reads one of its Lean
+objects against the table above.
 
 This page was written by AI models (Claude). No number theorist has read it. It is not by, and not
 endorsed by, the author of the library or the author of the notes.
+
+## A shtuka-named object in another Lean development (read, not compiled)
+
+OpenAI's Lean for its "arithmetic tensor curve" series (https://github.com/openai/math at commit `a2bbc6fd`,
+folder `lean/OAI/NumberTheory/Langlands/`, Lean 4.34.1, the same Mathlib revision as this library) defines
+`OAI.NumberTheory.Langlands.ArithmeticShtukas.Shtuka` (`ArithmeticShtukas/Shtuka.lean`) and its specialization
+`ArithmeticShtuka F p w` (`ArithmeticShtukas/ArithmeticShtuka.lean`). We read those two files, the definitions
+they rest on, and one calibration file; we compiled nothing, and that repository's catalogue gives its overall review status as
+`unchecked`. Against the rows of the table above:
+
+| Ingredient | `ArithmeticShtukas.Shtuka` (OpenAI; read) |
+| --- | --- |
+| Legs | different: no points of a curve. A word `w : List (Step n E)` lists elementary modifications, each in one factor `e : E`, up or down, of rank 1 to n; for `ArithmeticShtuka` the factors are the embeddings of a field `F` into `W(k)[1/p]`, `k` an algebraic closure of the prime field. All modifications are at the one prime `p`. |
+| A vector bundle | partly: a tuple of rank-n lattices over Witt vectors, one per factor, at each vertex of the chain; over a perfect field of characteristic p only ("field points"). |
+| Frobenius isomorphism away from the legs | yes, in local form: the field `returns` identifies, through a rational gauge `clutch`, the Frobenius pullback of the last tuple of lattices (with factors permuted by `θ`) with the first; objects are taken up to gauge change. This is the shape of a local shtuka in mixed characteristic, not of a global one. |
+| Varies over a base | partly: chains of lattices form a functor on `k`-algebras (`chain p k w : Space k`); the shtuka with its return is defined for a perfect field only, and the calibration file says it "only concerns field points". |
+| Beyond the definition: a moduli space with cohomology | not examined. |
+
+So this object has what `Grand.Sht` lacks, an isomorphism with a Frobenius pullback, and lacks what the dream
+asks for: it lives at one prime, its Frobenius permutes the factors together (elsewhere that Lean has a
+single-axis action of time and a compact group on a product system, `FundamentalCurve.Tower.actionAt` in
+`FundamentalCurve/Tower/ProductTower.lean`, which we have not related to this object), and nothing in what we read places it over the integers. The released papers, where we searched
+them, use the word for cited work (function-field and local shtukas, and Scholze's proposal); the guide recalls that for
+these "partial Frobenius moves one leg at a time" and then translates lattice modifications at a prime instead;
+the label the Lean header cites, `def:shtuka`, does not occur in the released TeX. We have not compared it
+with `Grand.Sht` beyond this table.
