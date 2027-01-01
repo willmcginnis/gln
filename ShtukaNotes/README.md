@@ -46,12 +46,18 @@ Added later still on 2027-01-01, after replies on upstream issues 277, 289 and 2
 `MarkedLegs.lean`, `GapConj.lean`), each byte-identical to the Lean block in our reply on the matching issue.
 `CONTRIBUTED.md` and `Contributed/ours-on-top/README.md` say what was compiled, by which runs and with which options.
 
+Added after that on 2027-01-01, in `Contributed/ours-on-top/`: `OnePrime.lean` and `LocalCompare.lean` (joint tests
+with OpenAI's Lean; `COMPARISON.md`), and `Galois277.lean`: for Galois base fields with any number of infinite places,
+in every rank, `legGen L n X ↔ NormOneFixed L n X` (`legGen_iff_normOneFixed_galois`), compiled here following
+itzikgolo's written proof step by step; we found no error in it, and the non-Galois case is open. `LegsToOne.lean`
+below is the one-place case.
+
 The Lean and its comments were written by AI models (Claude). No number theorist has read them.
 These paragraphs are about the files at the top level of this folder. `Contributed/` holds other people's files, each
 folder with its author and source, and with its licence where one was supplied (one folder has none and is marked
 licence request pending). Two of those files are also carried with one line changed by us, in `patched-by-us/`, and
-`ours-on-top/` holds eight Lean files of ours; `CONTRIBUTED.md` records the contributed-file checks, and
-`Contributed/ours-on-top/README.md` also records the `OnePrime.lean` joint compile.
+`ours-on-top/` holds ten Lean files of ours; `CONTRIBUTED.md` records the contributed-file checks, and
+`Contributed/ours-on-top/README.md` also records the `OnePrime.lean` and `LocalCompare.lean` joint compiles.
 The notes are not by, and not endorsed by, the author of the library. Some file headers use working labels
 ("round 2", "direction (A)", "item 4") from the order in which the files were written; the tables below
 say what each file proves. `DerivedFlagsClosed.lean` mentions an earlier draft, `DerivedFlags.lean`,
@@ -145,11 +151,12 @@ By reading and by measurement, not by proof, except where a page cites a Lean fi
   objects one pass over the kernel export detected in its dependency closure.
 - `COMPARISON.md`: the shtuka-named objects in its four columns set against the ingredients of Scholze's Definition 2.5
   (`MainClauses.Defs.Shtuka` is not among them; `OPEN-ITEMS.md` item 9). Its last sections read
-  OpenAI's "arithmetic tensor curve" series and one shtuka-named object of its Lean, and report one joint compile.
+  OpenAI's "arithmetic tensor curve" series and one shtuka-named object of its Lean, and report two joint compiles.
 - `CANDIDATE.md`: the attempt to put the clauses of Definition 2.5 on one object.
 - `WISHLIST.md`: the properties Scholze's notes ask of shtukas over Spec(Z), each set against the
   nearest statement of this library.
-- `OPENAI-COMPARISON.md`: the synthetic product in OpenAI's Lean release beside `Grand.Sht`, by reading only.
+- `OPENAI-COMPARISON.md`: the synthetic product in an earlier OpenAI Lean release (commit `0364b3e06d1c`) beside
+  `Grand.Sht`, by reading only. The later "arithmetic tensor curve" release is read in `COMPARISON.md`.
 - `OPEN-ITEMS.md`: the questions these notes have asked and where each stands.
 - `CONTRIBUTED.md`: results other people posted on upstream issues 238, 277, 289 and 290, what was compiled here, and which of
   their files are carried under `Contributed/`. It records that the question `OneSidedGeneric.lean` leaves undecided

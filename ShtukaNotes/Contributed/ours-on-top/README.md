@@ -1,8 +1,8 @@
 # Ours, on top of contributed files
 
-Eight short files of ours. Six import contributed modules unchanged; `GapConj.lean` imports only the library;
-`OnePrime.lean` imports the library, `ShtukaNotes/FlowBundles.lean` and a Lean development that is not this library
-and is not carried here.
+Ten short files of ours. Seven import contributed modules unchanged; `GapConj.lean` imports only the library;
+`OnePrime.lean` and `LocalCompare.lean` import the library and a Lean development that is not this library and is not
+carried here (`OnePrime.lean` also imports `ShtukaNotes/FlowBundles.lean`).
 
 - `BaseNonzero.lean`: `ours_in_base_ne_zero`. For every `B : AbelianMotives.Base`, zones `Z'` of `B.L`, sites `S` over
   `Z'.D`, system `W` and `I : W.In S`, some element of `W` has nonzero height. It is the case `q = 1/2`, `t = 1` of
@@ -43,6 +43,28 @@ and is not carried here.
   twenty lines of the library's proof of `exists_conjugate` with the formula left arbitrary; the library is Apache-2.0.
   It imports one library module and no contributed file. Posted in our reply
   https://github.com/constantterm/gln/issues/277#issuecomment-8285731087 .
+- `Galois277.lean` (added 2027-01-01): the Galois case of issue 277, following itzikgolo's written proof
+  `../itzikgolo-GLN-ATC-Bridges/277-Galois.md` step by step; the proof idea is itzikgolo's. Main statement,
+  `legGen_iff_normOneFixed_galois`: under `[World L] [Arith L] [HasField n] [NeZero n] [Finite ι]` and
+  `[IsGalois ℚ (Fld (base n))]`, for every `X : (Sht (matrices L) n).Sub ι`, `legGen L n X ↔ NormOneFixed L n X`; there
+  is no hypothesis on the number of infinite places. `legGen_iff_normOneFixed_of_isGalois` is the same with the
+  hypothesis written `[IsGalois ℚ (Fld n)]`. Along the way: diagonal translates of radial objects are radial
+  (`Receives.exists_diag_radial`); the library's square is an instance of itzikgolo's `Orbit277.Square` (`sq277`) with
+  a `Pack` (`pack277`) and the single-object test from the library's `Stage.chebotarev` (`single277`); and the
+  library's `second_bar`, `radial_le` and `radial_eq` have versions (`second_bar_galois`, `radial_le_galois`,
+  `radial_eq_galois`) with the Galois hypothesis in place of the one-place hypothesis. The library's own three lemmas
+  are unchanged and still carry the one-place hypothesis. We found no error in the written proof. It imports
+  itzikgolo's `Pack277.lean` and, through it, `Orbit277.lean` (both unmodified), our `GapConj.lean` and
+  `../../LegsToOne.lean`. Byte-identical to the Lean block in our reply
+  https://github.com/constantterm/gln/issues/277#issuecomment-8287070163 .
+- `LocalCompare.lean` (added 2027-01-01): the library's local `ArthurParameters.Carrier.Path` beside the
+  `Shtuka.Raw` of OpenAI's Lean (the development `OnePrime.lean` imports; see below). `path_rel`: for a
+  `Carrier.Path`, the relative position at the end of the word is `(σ g)⁻¹ * g`. `raw_matrix`: for a raw shtuka of
+  that development with identity clutch, the matrix in a frame `b` is `(F b)⁻¹ * b`. `toRaw` and `toRaw_matrix` are
+  conditional, with both inputs as hypotheses and neither constructed: a homomorphism `φ` from the library's frames
+  to that development's gauges carrying the library's `σ` to its Frobenius, and a chain of its modifications from the
+  lattices of `σ g` to the lattices of `g`; then a library path gives a raw shtuka with identity clutch whose matrix
+  in the frame `φ g` is the image under `φ` of the library's relative position. See `../../COMPARISON.md`.
 
 `ThetaReturn.lean`, `MarkedLegs.lean` and `GapConj.lean` were compiled here in one automated run and once more by us, each with
 `-DsynthInstance.maxHeartbeats=400000`: no errors; every axiom report lists the same three axioms. For `ThetaReturn.lean`
@@ -51,6 +73,18 @@ and `MarkedLegs.lean`, `LEAN_PATH` needs, in this order before the library's own
 the order given in `../../CONTRIBUTED.md`, each with `lean -o <File>.olean <File>.lean` and no option). `GapConj.lean`
 needs only the library module it imports, `GaussianModel.FormsAsCovers.Cover.ClassField.Square`; the build line in
 `../../README.md` does not cover that module, so compile it first.
+
+`Galois277.lean` was compiled here in one automated run and once more by us, from the text of the posted comment, with
+`-DsynthInstance.maxHeartbeats=400000`: no errors; seven axiom reports, the same three axioms. `LEAN_PATH` needs, in
+this order before the library's own entries: the folder holding the compiled `GapConj`, `Orbit277` and `Pack277`
+(compile `Orbit277.lean` and `Pack277.lean` of `../itzikgolo-GLN-ATC-Bridges/` and `GapConj.lean` first, each with
+`-o`), then the folders holding the compiled `ShtukaNotes` modules (`ShtukaNotes/LegsToOne.olean` and the modules it
+imports); library modules outside the build line of `../../README.md` must be compiled first, as for `GapConj.lean`.
+
+`LocalCompare.lean`: compiled in one automated run and once more by us, with
+`-DautoImplicit=false -DsynthInstance.maxHeartbeats=400000`: no errors; four axiom reports, the same three axioms.
+`LEAN_PATH` needs the folder holding the 61 compiled modules of the other development (as for `OnePrime.lean`) before
+the library's own entries; it imports `GaussianModel.ArthurParameters.ShtukaModuli.ShtukaFamilies` from the library.
 
 `OnePrime.lean` (added 2027-01-01) is a joint test with OpenAI's Lean (https://github.com/openai/math at commit
 `a2bbc6fd`, folder `lean/`; Lean 4.34.1 and the same Mathlib revision as this library). It imports

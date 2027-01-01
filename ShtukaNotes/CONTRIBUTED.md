@@ -21,7 +21,12 @@ https://github.com/constantterm/gln/issues/291#issuecomment-8281083075 : the `Sh
 `DEPENDENCIES.md` is a name pattern that matched nothing, and the table does not show that the headline's objects are
 unused). A further comment of ours on issue 290 (2027-01-01 17:05 UTC,
 https://github.com/constantterm/gln/issues/290#issuecomment-8286282891 ) describes, by reading only, the shtuka-named
-object and the single-axis action in OpenAI's Lean and asks two questions (see `COMPARISON.md`).
+object and the single-axis action in OpenAI's Lean and asks two questions (see `COMPARISON.md`). Two more comments of
+ours followed: on issue 290 (2027-01-01 17:42 UTC, https://github.com/constantterm/gln/issues/290#issuecomment-8287040063 :
+the product family and the pairing in that Lean against the issue's `TwoFactor`, and `OnePrime.lean`) and on issue 277
+(2027-01-01 17:44 UTC, https://github.com/constantterm/gln/issues/277#issuecomment-8287070163 : the Galois case,
+`Contributed/ours-on-top/Galois277.lean`). A licence question of ours is open on the repository of the liuboyangaa
+entry below (2027-01-01 17:44 UTC, https://github.com/liuboyangaa/arithmetic-return-comparison/issues/1 ).
 
 Each statement is marked:
 
@@ -50,7 +55,8 @@ grouped modules of itzikgolo's four archives (23, 11, 15 and 6 modules) and the 
 repository. An "automated run" below is likewise a separate run on the same machine, not by us: `TwoFlows.lean` was
 compiled in two automated runs and once more when this version was assembled, and Yamaguchi's file (the section before the last) in
 one automated run only. itzikgolo's 13 GLN-ATC-Bridges modules were compiled in one automated run only; `ThetaReturn.lean`,
-`MarkedLegs.lean`, `GapConj.lean` and `OnePrime.lean` of `ours-on-top/` in one automated run and once more by us.
+`MarkedLegs.lean`, `GapConj.lean`, `OnePrime.lean`, `Galois277.lean` and `LocalCompare.lean` of `ours-on-top/` in one
+automated run and once more by us.
 
 The third-party files carried in `Contributed/` are unmodified copies, except the two in `patched-by-us/`. Each author's
 folder has a `SOURCE.md` and the author's licence, except manuel-84's, which had none (licence request pending).
@@ -230,10 +236,12 @@ https://github.com/constantterm/gln/issues/277#issuecomment-8285731087 (all 2027
 - Issue 277. The comment proposes an extension of `legGen_iff_normOneFixed` to Galois base fields in every rank, with a
   written proof in `277-Galois.md`. Compiled here: `Orbit277.lean` and `Pack277.lean`, which hold the abstract group,
   metric, normalizer and product arguments. Ours, compiled here: `Contributed/ours-on-top/GapConj.lean`, the gap identity
-  (1) of the proof's first step, which the comment asked to have scrutinized. The rest of that step is compiled only as
-  abstract lemmas in `Orbit277.lean` (`transfer`, `normalizer`), not for the library's objects. Read, not checked: the
-  rest of section 2 (that `r⁻¹gr` fixes a radial `X`, via `exists_idele` and `log_density_ideleGL`), the labelled product
-  and markers of section 3, the substitution into `radial_le`, and the passage to every rank in section 4. The
+  (1) of the proof's first step, which the comment asked to have scrutinized; and, later the same day,
+  `Contributed/ours-on-top/Galois277.lean`, the whole Galois case, compiled here following the written proof step by
+  step: `legGen_iff_normOneFixed_galois`, under `[IsGalois ℚ (Fld (base n))]` on top of the standing
+  `[World L] [Arith L] [HasField n] [NeZero n]` and `[Finite ι]`, with no hypothesis on the number of infinite places
+  and no step of the proof left as an assumption. The proof idea is itzikgolo's; we found no error in the written
+  proof. Our reply: https://github.com/constantterm/gln/issues/277#issuecomment-8287070163 (2027-01-01 17:44 UTC). The
   non-Galois case is open, as the comment says.
 - Issue 290, item 3. Compiled here: `PrimeReturn.GLN.answer290_marked` (`Questions.lean`, on `Marked.lean`). Its
   `TwoFactor` has the same ten fields as the one in the issue (by reading; no Lean statement compares them). Ours,
@@ -277,6 +285,8 @@ and `Gaussian/Main.lean`.
   903 for the modules that import this library, listing only `propext`, `Classical.choice`, `Quot.sound`. Its verification record says a fresh download of the dependencies on a second
   machine has not been tested.
 - It does not mention `Grand.Sht`, the legs or the `TwoFactor` of issue 290, in the files we read.
+- We asked about a licence there: https://github.com/liuboyangaa/arithmetic-return-comparison/issues/1 (2027-01-01
+  17:44 UTC).
 
 ## Natsuki Yamaguchi (GitHub `CYBELYSIA`, Copull.ai): a conditional threshold lemma (issue 238, 2026-12-31 23:10 UTC). Linked, not carried
 

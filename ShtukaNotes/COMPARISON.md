@@ -5,14 +5,17 @@ recall, in Definition 2.5, what a family of shtukas with legs is over a curve in
 characteristic. The definition specifies legs, a vector bundle and a Frobenius isomorphism away from the
 legs, all over a base scheme. The notes discuss the moduli space of such objects and its cohomology
 separately. They present a theory over Spec(Z) as a dream that the author cannot currently construct.
+By our reading of the file dated 2026-12-29 (nine sections, ending at a Christmas break), the numbered definitions are
+for function fields, for the p-adic pieces and for the real piece; we found no definition of a shtuka over Spec(Z) as a
+whole in it, and its Lecture VI speaks of an "updated dream" for the global space.
 
 Two public statements by the notes' author concern this library. Footnote 6 of the notes (the file served on
 2027-01-01, unchanged since the version described in `README.md`) says that a proposed definition of shtukas over
 Spec(Z) has appeared, points to this library, and says its relation to the course is "not clear to me". The same
 author's MathOverflow answer https://mathoverflow.net/a/519575 (posted 2026-12-10, last edited 2026-12-29 10:05 UTC)
 says that, as far as its author understood L. Alpöge, "absolute shtuka" means the hypothetical object that the answer
-calls a shtuka over Spec(Z); its edit dated 29.12.26 says the announced definition seems to be in this library's repository and that
-that, after also linking the lecture notes, the relation, if any, "remains unclear to me". Neither statement is about this folder.
+calls a shtuka over Spec(Z); its edit dated 29.12.26 says the announced definition seems to be in this library's repository and,
+after also linking the lecture notes, that the relation, if any, "remains unclear to me". Neither statement is about this folder.
 
 This table asks how much of each of these the library's shtuka-named objects have. The first four rows
 are the parts of the definition; the last row is the moduli space and cohomology. Each cell is yes,
@@ -119,7 +122,9 @@ checks passed for the series' eleven comparator challenges at commit `a2bbc6fd79
 challenge statements say what the papers claim is a question it does not address, and that this library's statements
 use definitions of their own which it has not compared with those. Those checks are of the eleven headline theorems with everything
 they depend on; we did not establish which of the definitions read here are among those dependencies. (`OPENAI-COMPARISON.md` in this folder reads a different, earlier OpenAI release, at
-commit `0364b3e06d1c`.) Against the rows of the table at the top of this page:
+commit `0364b3e06d1c`: the family with Lean under `lean/OAI/NumberTheory/BirchSwinnertonDyer/`, for which Sutherland's
+page is https://math.mit.edu/~drew/full-bsd , not the page cited here. Whether the product family read below continues
+the "synthetic product" of that release was not checked.) Against the rows of the table at the top of this page:
 
 | Ingredient | `ArithmeticShtukas.Shtuka` (OpenAI; read) |
 | --- | --- |
@@ -130,8 +135,8 @@ commit `0364b3e06d1c`.) Against the rows of the table at the top of this page:
 | Beyond the definition: a moduli space with cohomology | not examined. |
 
 So this object has what `Grand.Sht` lacks, an isomorphism with a Frobenius pullback (the library's own local objects,
-in the last column of the table at the top of this page, carry Frobenius constraints of their kind; we have not
-compared them with this one), and lacks what the dream
+in the last column of the table at the top of this page, carry Frobenius constraints of their kind; `Carrier.Shtuka`
+is compared with this one at the end of this page, `Ambient.Shtuka` is not), and lacks what the dream
 asks for: it lives at one prime, its Frobenius permutes the factors together (elsewhere that Lean has a
 single-axis action of time and a compact group on a product system, `FundamentalCurve.Tower.actionAt` in
 `FundamentalCurve/Tower/ProductTower.lean`, which we have not related to this object), and nothing in what we read places it over the integers. The released papers, where we searched
@@ -139,7 +144,7 @@ them, use the word for cited work (function-field and local shtukas, and Scholze
 describing proofs over function fields, that for a shtuka with several legs "partial Frobenius moves one leg at a
 time", and then translates lattice modifications at a prime instead;
 the label the Lean header cites, `def:shtuka`, does not occur in the released TeX. We have not compared it
-with `Grand.Sht` beyond this table.
+with `Grand.Sht` beyond this table and the one-prime test below.
 
 By reading only: the folder's headline statement is `ArithmeticShtukas.SolutionExists`
 (`ArithmeticShtukas/Header.lean`, headed "Theorem 1.1.3"). For a unitary cusp form of rank n over a number field and a
@@ -149,8 +154,9 @@ compact group, all but finitely many rational primes and every place `v` above t
 element at time `log q` in a stabilizer over `v`) has a lift `f` with the same image in that quotient for which the
 sum over the n coordinates of the translates of `m` by `f ^ a` in one coordinate equals a power sum of twisted Satake
 roots times `m`. This is the statement nearest a partial Frobenius that we found. It is an identity for a function on
-a product of groups, not a map on a bundle, and it is stated over the curve's towers; our search found the `Shtuka`
-structure referenced in four files (its definition, its specialization and two calibration files), and we did not
+a product of groups, not a map on a bundle, and it is stated over the curve's towers; our search of `lean/OAI/NumberTheory/Langlands`
+found the `Shtuka` structure named in four files (its definition, its specialization and two calibration files, one of
+them only in a comment), and we did not
 establish whether the proof of `SolutionExists` uses it. The folder's headers cite an internal "Paper 5"; by topic the
 released paper is most likely VII (our inference, medium to high confidence; the internal labels do not occur in the
 released TeX).
@@ -178,3 +184,20 @@ states, as a structure with nothing constructed, what a map from leg bundles of 
 is its Frobenius pullback up to gauge. The constant lattice satisfies that trivially, so the open part is a lattice
 that depends on the bundle; we found no candidate for one in the library. The folder's README there gives the build
 line.
+
+The two local objects (read; one file compiled, ours: `Contributed/ours-on-top/LocalCompare.lean`). The library's
+`ArthurParameters.Carrier.Shtuka` with its `Path` extension (last column of the table at the top) and that
+development's `Shtuka.Raw` are both local shtukas in mixed characteristic, and each is governed by the expression
+`(σ g)⁻¹ * g`: compiled, for a library `Carrier.Path` the relative position at the end of the word is `(σ g)⁻¹ * g`
+(`path_rel`), and for a raw shtuka with identity clutch the matrix in a frame `b` is `(F b)⁻¹ * b` (`raw_matrix`).
+They differ, by reading: a frame in a Chevalley group with an Iwahori element and a gallery along a word of affine
+nodes, against chains of lattices with elementary modifications and one lattice per factor; the library's own Witt
+vectors over a ramified extension, where `Carrier.Setup` requires a large ramification index, against Mathlib's
+`W(k)[1/p]`, where the docstring of `ArithmeticShtuka` says its applications take `p` unramified; a Frobenius that is the
+`q`-power of the residue field of a local field against the `p`-power Frobenius. The conditional construction in the file
+(`toRaw`, `toRaw_matrix`) assumes a homomorphism from the library's frame group to that development's gauge group,
+its compatibility with the two Frobenius maps, and a modification chain with the specified endpoints; neither the
+homomorphism nor the chain is constructed. By direct imports and a name search, and not by a
+full dependency trace, the `ArthurParameters` folder is not used under `GaussianModel/AllRanks`, where `Grand.Sht`
+lives, or under `Motives`; so nothing we read connects the library's local shtuka to `Grand.Sht` or to this library's
+lattice statement (`ShtukaOf`).

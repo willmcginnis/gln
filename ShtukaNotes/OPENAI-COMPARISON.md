@@ -8,6 +8,13 @@ libraries; nothing here was built together and no statement below is Lean-checke
   Paths below are under `lean/OAI/NumberTheory/BirchSwinnertonDyer/`.
 - gln: `constantterm/gln` at `9924a353`. Paths below are under `GaussianModel/AllRanks/`.
 
+A later OpenAI release is read on another page: the last sections of `COMPARISON.md` are about the "arithmetic tensor
+curve" series at commit `a2bbc6fd`, with Lean under `lean/OAI/NumberTheory/Langlands/`, for which Sutherland has a
+separate page, https://math.mit.edu/~drew/arithmetic-tensor-curve . This page is only about the release at
+`0364b3e06d1c` (the family with Lean under `lean/OAI/NumberTheory/BirchSwinnertonDyer/`, on Sutherland's `full-bsd`
+page). Whether the product family of the later release continues the "synthetic product" described here was not
+checked.
+
 | | OpenAI (`BSDSpec/SAC/`) | gln (`Grand`) |
 |---|---|---|
 | Base (one factor) | Labels of one axis: `Label := Place Qbar ⊕ Time`, with `Time := ℝ × Gal(Qbar/ℚ)` (`Poles.lean:55-57`). A factor is never a space: it is a functor `W : Pole ⥤ C` of "sections with pole bound B" into an abelian monoidal category with a real-valued length (`StatementsSACSections.lean:22, 92-109`). | A field-like object `L : Lin` with `[World L] [Arith L]`, and the leg field `legField L n` (`ShtukaField/Cone/Cover.lean:99`). |

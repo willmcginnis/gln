@@ -229,8 +229,10 @@ are `Sht.leg₁` and `Sht.leg₂` as embeddings of it into `Grand.Sht`, and `Leg
   (`LegsRankOne.lean`, `legGen_ne_legFunctions`), so for `frank n = 1`, where every element of `Grand.Sht` is a leg
   function (`RankOne.lean`), it is not all of `Grand.Sht`. If `Fld n` has a single infinite place it is exactly the leg
   functions fixed by every `g ∈ linearGL n` with `log |det g| = 0`, in every rank (`LegsToOne.lean`,
-  `legGen_iff_normOneFixed`); with more than one infinite place that is not decided. (Added 2027-01-01.) For
-  Galois base fields a written proof by itzikgolo is recorded in `CONTRIBUTED.md`; only its gap identity is compiled.
+  `legGen_iff_normOneFixed`). (Added 2027-01-01.) The same holds for Galois base fields with any number of infinite
+  places (`Contributed/ours-on-top/Galois277.lean`, `legGen_iff_normOneFixed_galois`, compiled here following
+  itzikgolo's written proof; see `CONTRIBUTED.md`); for a non-Galois field with more than one infinite place it is not
+  decided.
 - `LegsProductShtukaData` collects these clauses in one structure, and `grandLegsProduct` fills it. Its
   field `ret`, "the Frobenius at `p` is the time action at `log p`", holds there by definition: `Fr p` is
   defined as `legFrob (log p)`.
