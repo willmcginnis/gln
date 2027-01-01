@@ -4,8 +4,8 @@ A tracker, by reading only. We ran none of the checks on this page.
 
 ## Sutherland's checks
 
-Andrew V. Sutherland's page, https://math.mit.edu/~drew/gln/ , read 2026-12-31; it says it was last updated
-2026-12-30 15:40 UTC. It checks the library at commit 2e2c0bfdd88e against the author's own challenge file and
+Andrew V. Sutherland's page, https://math.mit.edu/~drew/gln/ , read 2027-01-01; it says it was last updated
+2027-01-01 16:41 UTC. It checks the library at commit 2e2c0bfdd88e against the authors' challenge file and
 comparator configuration, with the axioms `propext`, `Classical.choice`, `Quot.sound`.
 
 - Read: 6 of 8 checks passed, 2 gave no verdict, nothing was rejected. The six: the challenge export, comparator,
@@ -21,12 +21,15 @@ comparator configuration, with the axioms `propext`, `Classical.choice`, `Quot.s
   tier, the first for every expression constructor except application and the second for application. Read 2027-01-01: Lean's
   build file `src/CMakeLists.txt` at the tags v4.37.0-rc2 and v4.37.1 pins con-ron to commit 45af676e734c, and the same
   file at that commit has the same two constants on the same lines. So the limits hold for the con-ron that Lean ships. These source constants suggest a checker capacity limit rather than a limit of the machine's memory.
-- What the checks cover, in the page's words: "The statements checked are those of the author’s challenge file. Whether
+- What the checks cover, in the page's words: "The statements checked are those of the authors’ challenge file. Whether
   they say what their names suggest is a separate question, which these checks do not answer".
+- Read 2027-01-01: the page links a separate page of his, "Statements derived from gln, and their verification", which
+  it describes as 52 shorter statements, each written over Mathlib alone and derived in Lean from theorems of the
+  library. We have not read that page.
 
-## Two reported ways around con-ron's limit
+## Three reported ways around con-ron's limit
 
-Both are their authors' claims, not checked by us, and neither is on Sutherland's page as of the date above.
+All three are their authors' claims, not checked by us, and none is on Sutherland's page as of the date above.
 
 - https://github.com/leanprover/con-ron/issues/5 (opened 2026-12-31 19:27 UTC): a con-ron patched to a wider arena index
   is reported to return successful verdicts on both whole-export checks. Its author says the patch "has been tested
@@ -42,15 +45,23 @@ Both are their authors' claims, not checked by us, and neither is on Sutherland'
 - https://github.com/constantterm/gln/issues/4#issuecomment-8243721705 (2026-12-31 04:04 UTC): a composition of checks
   with the unmodified con-ron of Lean 4.37.1 is reported to cover all 2,314,919 declarations and all 3,858 requested
   theorems. Its author says it "gives no standalone verdict for the suffix or for the two original unsplit files".
+- https://github.com/jounih/gln-stream-verify (MIT; read 2027-01-01 at commit c68178049a70): its README reports that a
+  streaming driver, `con-ron-stream`, taken unmodified from a copy of con-ron at https://github.com/liaoliaojun/con-ron
+  (commit 92e8450df937), accepted the published challenge and solution exports with exit code 0: 2,314,919 solution
+  declarations, 83 min 47 s of checker time and 24.46 GiB peak memory on eight logical CPUs. The README says these
+  results "do not establish the correctness of the exporter or streaming driver". The driver is from a fork, not from
+  an official con-ron release.
 
 ## Open, and we are not running it
 
 A full con-ron pass on the whole export with an official con-ron release. From the public record above: Sutherland's page
 shows the two con-ron checks without a verdict because the export exceeds con-ron's capacity; con-ron issue 5 reports
 a run of a con-ron patched to a wider arena index, which its author describes as not formally reverified; the comment on gln issue 4
-reports a composition of checks and no standalone verdict on the original files. A full pass therefore needs con-ron's
-limit lifted in a release, or the export split as Sutherland's page describes, or an independent repeat of the patched
-run together with a review of the patch. We have run none of these and do not plan to; anyone with the machine time is
+reports a composition of checks and no standalone verdict on the original files; the streaming-driver report uses a
+driver from a fork of con-ron. A full pass with an official release therefore needs con-ron's limit lifted in a release, or the export split as
+Sutherland's page describes. Short of that, an independent repeat of the patched run, or of the streaming run, each with
+a review of the changed or added code, would strengthen those two reports; it would still not be a verdict of an
+official con-ron release. We have run none of these and do not plan to; anyone with the machine time is
 welcome to. Such a pass would be one more kernel's verdict on the same export, which Lean's own kernel, nanoda and
 con-leche have each accepted according to that page; like them it would say nothing about what the statements mean.
 
