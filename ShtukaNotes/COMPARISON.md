@@ -82,5 +82,16 @@ compiled only files deposited with Volume III, earlier and not for this page; th
 compile is local and is not published in this folder. Nothing on this page
 compares its objects with this library's.
 
+## A paper series by OpenAI
+
+Read, not checked, and read selectively (the series guide and parts of paper I): OpenAI's "The arithmetic tensor
+curve" (edition of 2026-12-30, https://github.com/openai/math at commit `a2bbc6fd`) is cited by two commenters on upstream
+issues 289 and 290. It takes Cartesian powers of its curve so that the flow can act on one factor while the other is
+fixed, it cites Scholze's notes, and it states that a local comparison with the space Scholze proposes remains open. The
+repository's `lean/formalization.yaml` lists eleven papers of the series, paper I among them, as having a formalized main
+result, with Lean under `lean/OAI/NumberTheory/Langlands/`; we have not read or compiled that Lean. A search of the
+library's tracked files at 9924a353 for the series title and for `openai/math` found no mention. Nothing on this page compares its objects with
+this library's.
+
 This page was written by AI models (Claude). No number theorist has read it. It is not by, and not
 endorsed by, the author of the library or the author of the notes.

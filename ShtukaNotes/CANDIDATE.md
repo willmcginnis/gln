@@ -81,7 +81,9 @@ This file stays on the base `L` of `Grand.Sht` and does not build a product.
   at one nonzero time is zero at every divisor outside a finite set is fixed, and so is one whose defect at one nonzero
   time is zero at `c p • div p` for all but finitely many primes `p`, when the thicknesses `c p ≥ 0` are not summable.
   So clause (iii) cannot be met in this encoding by exact vanishing of `defect` off finitely many divisors for a bundle
-  that is not fixed. What is left is approximate agreement, of which `theta_defect_le` is the only statement here.
+  that is not fixed. What is left is approximate agreement. The statements here are `theta_defect_le` and, since 2027-01-01,
+  `theta_defect_tendsto_iff` and `theta_defect_ge` in `Contributed/ours-on-top/ThetaReturn.lean`, for theta bundles only;
+  those two rest on itzikgolo's contributed modules (`CONTRIBUTED.md`).
 
 ## `SquareCandidate.lean`
 
@@ -227,7 +229,8 @@ are `Sht.leg₁` and `Sht.leg₂` as embeddings of it into `Grand.Sht`, and `Leg
   (`LegsRankOne.lean`, `legGen_ne_legFunctions`), so for `frank n = 1`, where every element of `Grand.Sht` is a leg
   function (`RankOne.lean`), it is not all of `Grand.Sht`. If `Fld n` has a single infinite place it is exactly the leg
   functions fixed by every `g ∈ linearGL n` with `log |det g| = 0`, in every rank (`LegsToOne.lean`,
-  `legGen_iff_normOneFixed`); with more than one infinite place that is not decided. (Added 2027-01-01.)
+  `legGen_iff_normOneFixed`); with more than one infinite place that is not decided. (Added 2027-01-01.) For
+  Galois base fields a written proof by itzikgolo is recorded in `CONTRIBUTED.md`; only its gap identity is compiled.
 - `LegsProductShtukaData` collects these clauses in one structure, and `grandLegsProduct` fills it. Its
   field `ret`, "the Frobenius at `p` is the time action at `log p`", holds there by definition: `Fr p` is
   defined as `legFrob (log p)`.

@@ -32,7 +32,13 @@ Both are their authors' claims, not checked by us, and neither is on Sutherland'
   is reported to return successful verdicts on both whole-export checks. Its author says the patch "has been tested
   empirically but has not been formally reverified". Read 2027-01-01: the issue says the patch was tested against con-ron
   `20a52eab`, which GitHub's comparison puts 578 commits after the commit 45af676e734c that Lean v4.37.1 pins. So that run
-  used a later con-ron, not the shipped one with wider handles only.
+  used a later con-ron, not the shipped one with wider handles only. Read 2027-01-01, their claim, not run by us: the
+  author of con-ron issue 5 publishes the patch, logs and replay steps at
+  https://github.com/ZimnyCreative/gln-verification-and-bridges : on two 8-vCPU, 64 GiB hosts the patched con-ron (commit
+  20a52eab plus a 40-bit arena index) is reported to exit 0 on both whole-export checks in about an hour each, on files
+  whose hashes match Sutherland's list. The author states the patched layout is not covered by con-ron's formal proof.
+  The issue has one comment, by a con-ron collaborator (2027-01-01 16:09 UTC), asking whether modular checking would
+  unblock the author.
 - https://github.com/constantterm/gln/issues/4#issuecomment-8243721705 (2026-12-31 04:04 UTC): a composition of checks
   with the unmodified con-ron of Lean 4.37.1 is reported to cover all 2,314,919 declarations and all 3,858 requested
   theorems. Its author says it "gives no standalone verdict for the suffix or for the two original unsplit files".

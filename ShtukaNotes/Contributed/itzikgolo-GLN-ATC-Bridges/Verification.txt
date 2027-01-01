@@ -1,0 +1,86 @@
+בס״ד
+Verification record, 1 January 2027
+Lean 4.34.1 release, 5045d0056413266e57c625dcd7c365b10e377c52
+Mathlib v4.34.1, d13f23b723b8a846827a245b89c10fc7d3f11612
+constantterm/gln, 9924a353b78b2920c20fdf585ae0e302d6206451
+openai/math comparison source, a2bbc6fd79ca59f967fa6599169d1e688ca75185
+
+The 13 proof modules were compiled with no errors. The eight Mathlib-only modules
+were also rechecked in a fresh output directory. The GLn dependency closure was
+compiled in three sections of 47, 24 and 28 modules. The import changes and two
+local simp scope changes are in the build scripts. The generated dependency source
+was regenerated and compared byte for byte. The final audit imported Canonical,
+Pack277 and Satake together and printed the following five signatures and 27 axiom
+lists. Exit status was zero. This records elaboration and kernel checking in Lean,
+not external review, a full GLn build, or a proof of the hypotheses of each theorem.
+
+The native 289 result uses the supplied theta and the GLn prime number input.
+The marked 290 result assumes the two-factor data and an equivariant embedding.
+The 277 application to the full GLn setting is a written proposal.
+The analytic theorem assumes Matching. No project-wide theorem was imported.
+
+Generated GLn inputs (SHA-256)
+5e2548467d22f226f1e12e56b541c94c4044a637928365f1778dfbae38c4034c  GLNBase.lean
+3b5b7e591901b47023a0a1cb5db86954d2189798c713a9faba2ae206e5b03676  GLNFlag.lean
+3d24d192be025bae54c0c298ceefc1451a6164c69ae1964f412c3d3b1199de88  GLNCover.lean
+
+Lean audit output
+
+PrimeReturn.GLN.canonical {L : GaussianFoundations.Lin} [GaussianFoundations.World L]
+  [pn : GaussianFoundations.Integers.PrimeNumbers] (Θ : GaussianFoundations.Integers.Theta L) (t : ℝ) :
+  (∀ (u : ℝ), u ≠ 0 → Θ.A (t + u) ≠ Θ.A t) ∧
+    ∀ (δ : PrimeReturn.P → ℝ) (j : PrimeReturn.P → ℕ) (r : PrimeReturn.P → ℝ),
+      (∃ R, ∀ᶠ (p : PrimeReturn.P) in Filter.cofinite, |δ p| ≤ R) →
+        (∀ (p : PrimeReturn.P), 0 < r p ∧ r p ≤ 1) →
+          (Filter.Tendsto
+              (fun p =>
+                GaussianFoundations.distAt (r p • Θ.primes.div p) (Θ.A (t + (δ p + ↑(j p) * Real.log ↑↑p))) (Θ.A t))
+              Filter.cofinite (nhds 0) ↔
+            Filter.Tendsto δ Filter.cofinite (nhds 0))
+PrimeReturn.GLN.canonical_fixed_time {L : GaussianFoundations.Lin} [GaussianFoundations.World L]
+  [pn : GaussianFoundations.Integers.PrimeNumbers] (Θ : GaussianFoundations.Integers.Theta L) {ξ : ℝ} (ne : ξ ≠ 0) :
+  ∃ b,
+    0 < b ∧
+      ∀ᶠ (p : PrimeReturn.P) in Filter.cofinite,
+        ∀ (t r : ℝ), 0 < r → b ≤ GaussianFoundations.distAt (r • Θ.primes.div p) (Θ.A (t + ξ)) (Θ.A t)
+PrimeReturn.GLN.answer290_marked {L : GaussianFoundations.Lin} [GaussianFoundations.World L]
+  [GaussianFoundations.Reductions L] {Z : GaussianFoundations.Flow} (Θ : GaussianFoundations.Integers.Theta L)
+  (N : GaussianFoundations.Integers.Above Θ Z) {S Ω : GaussianFoundations.Lin} [GaussianFoundations.Tensor S]
+  [GaussianFoundations.Tensor Ω] [GaussianFoundations.Complete S] {k : GaussianFoundations.Galois.SubField S}
+  {flow : ℝ → GaussianFoundations.Galois.SitedFieldEmbedding S S} (T : PrimeReturn.GLN.TwoFactor S Ω k flow)
+  {F : GaussianFoundations.Galois.SubField L} (e : GaussianFoundations.Galois.PartialFieldEmb F S)
+  (m : ∀ (t : ℝ), F.Mem (Θ.A t)) (shifted : ∀ (u t : ℝ), (flow u).toFun (e.toFun (Θ.A t)) = e.toFun (Θ.A (t + u)))
+  (a : ℝ × ℝ) :
+  have B := PrimeReturn.GLN.marked Θ T e m shifted N;
+  (∀ (u : ℝ × ℝ), u ≠ 0 → (T.Φ u).toFun (B.obj a) ≠ B.obj a) ∧ PrimeReturn.GLN.PairedAgreement Θ B a
+MatchEuler.atPlaces_iff.{u_1} {V : Type u_1} {q : V → ℕ} {S : Finset V} {α : V → Multiset ℂ} {E H : ℂ → ℂ}
+  (m : MatchEuler.Matching (MatchEuler.away q S α) E H) : MatchEuler.AtPlaces q S α ↔ MatchEuler.CompletedZeros E
+Orbit277.Square.conclusion.{u_1, u_2} {G : Type u_1} {A : Type u_2} [Group G] (S : Orbit277.Square G A) (b : S.Pack)
+  (single : S.Single) (a : A) (ha : S.R a) (g : G) (hg : g ∈ S.H) : S.U g a = a
+'PrimeReturn.GLN.canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeReturn.GLN.canonical_fixed_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeReturn.Model.prime_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeReturn.Model.no_false_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchEuler.Matching.iff_zero_clause' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchEuler.factor_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeReturn.GLN.moving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeReturn.GLN.separated_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeReturn.GLN.Rays.moved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeReturn.GLN.Rays.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit277.Square.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit277.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit277.normalizer' depends on axioms: [propext]
+'Orbit277.Square.conclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeReturn.Model.detects_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeReturn.GLN.answer289' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeReturn.GLN.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeReturn.GLN.answer290_marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeReturn.Model.recovers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchEuler.atPlaces_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchEuler.tempered_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchEuler.edge_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeReturn.GLN.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeReturn.GLN.agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeReturn.GLN.product_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeReturn.Model.twists_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeReturn.Model.persistent' depends on axioms: [propext, Classical.choice, Quot.sound]

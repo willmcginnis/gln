@@ -41,11 +41,16 @@ Added later on 2027-01-01: `SiteLawSaturated.lean`, the 33-line file posted in o
 module (`GaussianModel.Foundations.Sheaves.Basic`), was compiled here with no option, and ends with three
 `#print axioms` lines; each report lists only the three axioms above, and there is no `sorry`.
 
+Added later still on 2027-01-01, after replies on upstream issues 277, 289 and 290: `Contributed/itzikgolo-GLN-ATC-Bridges/`
+(13 Lean modules of itzikgolo, unmodified) and three files of ours in `Contributed/ours-on-top/` (`ThetaReturn.lean`,
+`MarkedLegs.lean`, `GapConj.lean`), each byte-identical to the Lean block in our reply on the matching issue.
+`CONTRIBUTED.md` and `Contributed/ours-on-top/README.md` say what was compiled, by which runs and with which options.
+
 The Lean and its comments were written by AI models (Claude). No number theorist has read them.
 These paragraphs are about the files at the top level of this folder. `Contributed/` holds other people's files, each
 folder with its author and source, and with its licence where one was supplied (one folder has none and is marked
 licence request pending). Two of those files are also carried with one line changed by us, in `patched-by-us/`, and
-`ours-on-top/` holds four Lean files of ours; `CONTRIBUTED.md` says what was compiled here.
+`ours-on-top/` holds seven Lean files of ours; `CONTRIBUTED.md` says what was compiled here.
 The notes are not by, and not endorsed by, the author of the library. Some file headers use working labels
 ("round 2", "direction (A)", "item 4") from the order in which the files were written; the tables below
 say what each file proves. `DerivedFlagsClosed.lean` mentions an earlier draft, `DerivedFlags.lean`,
@@ -144,7 +149,7 @@ By reading and by measurement, not by proof, except where a page cites a Lean fi
   nearest statement of this library.
 - `OPENAI-COMPARISON.md`: the synthetic product in OpenAI's Lean release beside `Grand.Sht`, by reading only.
 - `OPEN-ITEMS.md`: the questions these notes have asked and where each stands.
-- `CONTRIBUTED.md`: results other people posted on upstream issues 238 and 277, what was compiled here, and which of
+- `CONTRIBUTED.md`: results other people posted on upstream issues 238, 277, 289 and 290, what was compiled here, and which of
   their files are carried under `Contributed/`. It records that the question `OneSidedGeneric.lean` leaves undecided
   (a family on the first copy alone of `spec₀`) is answered yes by one of those files. The docstrings of
   `OneSidedGeneric.lean` still say "Not decided here": that file is unchanged since the version of 2026-12-31, and

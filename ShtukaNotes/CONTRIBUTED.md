@@ -1,7 +1,7 @@
 # Contributed results
 
-Results that other people posted on upstream issues 238 and 277, both opened from these notes, with what was checked
-here. The last entry is about issue 235, which was not opened from these notes. Nothing on this page is ours unless it
+Results that other people posted on upstream issues 238, 277, 289 and 290, all opened from these notes, with what was
+checked here. The last entry is about issue 235, which was not opened from these notes. Nothing on this page is ours unless it
 says so.
 
 Upstream threads opened from these notes, all on https://github.com/constantterm/gln : issue 238 (zero height under
@@ -13,7 +13,12 @@ ours and are described in `README.md`, not on this page. Issue 290 (opened 2027-
 https://github.com/constantterm/gln/issues/290 ) asks what an object with two independent factors and a partial
 Frobenius on each should satisfy (item 16 of `OPEN-ITEMS.md`). A comment of ours on issue 291, which we did not open
 (2027-01-01 12:18 UTC, https://github.com/constantterm/gln/issues/291#issuecomment-8280821038 ), points to
-`COMPARISON.md`, to issues 288 to 290 and to the frame results of the last entry below.
+`COMPARISON.md`, to issues 288 to 290 and to the frame results of the last entry below. Four further comments of ours
+(all 2027-01-01 16:36 UTC) answer replies on those threads: on issues 277, 289 and 290 (links in the GLN-ATC-Bridges
+section below) and on issue 291 (https://github.com/constantterm/gln/issues/291#issuecomment-8285733236 , answering
+https://github.com/constantterm/gln/issues/291#issuecomment-8281083075 : the `ShtukasOverIntegers` row of
+`DEPENDENCIES.md` is a name pattern that matched nothing, and the table does not show that the headline's objects are
+unused).
 
 Each statement is marked:
 
@@ -34,14 +39,15 @@ IO were left out and never run, and no script from any archive was run.
 Who ran what. A "reviewer run" is a separate automated run on the same machine. Compiled in a
 reviewer run and then again by us, with the same result: the native tests of the three follow-up archives (`Bridge238`,
 `Dichotomy238`, `ProjectNative238`, `OtherSide277`, `SLCheck`, `SLNative`, `AreaSquare`), asystemoffields' 18 modules,
-and every other file named on this page that uses the library except the two that follow and the files of the last
-section (issue 235), whose checks are stated there; manuel-84's seven modules
+and every other file named on this page that uses the library except the two that follow, the files of the
+GLN-ATC-Bridges section and the files of the last section (issue 235), whose checks are stated in those sections; manuel-84's seven modules
 were also compiled by us. Compiled by us only: `BaseNonzero.lean`, and `ZeroExampleBridge.lean` as a file (its theorem
 was also compiled inside a check file of ours). Compiled in one reviewer run only, not rerun by us: the
 grouped modules of itzikgolo's four archives (23, 11, 15 and 6 modules) and the second target of asystemoffields'
 repository. An "automated run" below is likewise a separate run on the same machine, not by us: `TwoFlows.lean` was
 compiled in two automated runs and once more when this version was assembled, and Yamaguchi's file (the section before the last) in
-one automated run only.
+one automated run only. itzikgolo's 13 GLN-ATC-Bridges modules were compiled in one automated run only; `ThetaReturn.lean`,
+`MarkedLegs.lean` and `GapConj.lean` of `ours-on-top/` in one automated run and once more by us.
 
 The third-party files carried in `Contributed/` are unmodified copies, except the two in `patched-by-us/`. Each author's
 folder has a `SOURCE.md` and the author's licence, except manuel-84's, which had none (licence request pending).
@@ -193,6 +199,67 @@ modules of its first target under `proof/`).
   that occur at each interior rank on suitable finite alphabets. Not carried, and not restated here.
 - Their claim: the repository's own verification record (a compile and a replay of its declarations in Lean's kernel).
 
+## itzikgolo: GLN-ATC-Bridges (issues 277, 289 and 290, 2027-01-01 12:30 to 12:31 UTC), Apache-2.0
+
+Sources: https://github.com/constantterm/gln/issues/289#issuecomment-8281017756 ,
+https://github.com/constantterm/gln/issues/290#issuecomment-8281027141 and
+https://github.com/constantterm/gln/issues/277#issuecomment-8281037483 ; repository https://github.com/itzikgolo/gln at
+commit `6851c432`, folder `GLN-ATC-Bridges/`. Folder here: `Contributed/itzikgolo-GLN-ATC-Bridges/`. Our replies:
+https://github.com/constantterm/gln/issues/289#issuecomment-8285729971 ,
+https://github.com/constantterm/gln/issues/290#issuecomment-8285732141 and
+https://github.com/constantterm/gln/issues/277#issuecomment-8285731087 (all 2027-01-01 16:36 UTC).
+
+- Compiled here (one automated run, not rerun by us): all 13 Lean modules, unmodified, against the library's own
+  modules at 9924a353 with Lean 4.34.1 and no option, in the order `ReturnKernel`, `Phase`, `Circle`, `Twists`,
+  `Completion`, `Satake`, `Orbit277`, `Pack277`, `ThetaGLN`, `Marked`, `Questions`, `Examples`, `Canonical`; no error and
+  no `sorry`. A check file of that run (not carried) printed eight axiom reports, for `PrimeReturn.GLN.canonical`,
+  `canonical_fixed_time`, `answer289`, `obstruction`, `answer290_marked`, `Orbit277.Square.conclusion`,
+  `Orbit277.transfer` and `Orbit277.normalizer`: standard axioms. The author's own record describes a check on grouped
+  copies of library modules with narrower Mathlib imports and two local simp changes; we did not use those copies and
+  ran none of the scripts.
+- Issue 289. The comment proposes an agreement condition for the theta family: at a fixed time, along windows around
+  nonnegative multiples of `log p` and at thickness in `(0, 1]`, the defect at the prime `p` tends to zero exactly when
+  the bounded perturbation does; and a nonzero fixed shift keeps the defect bounded below. Compiled here:
+  `PrimeReturn.GLN.canonical` and `canonical_fixed_time` (`Canonical.lean`), which state this for a theta family of the
+  library. Ours, compiled here: `Contributed/ours-on-top/ThetaReturn.lean` writes both with the `LegBundle.defect` of
+  `FlowBundles.lean`, a step the comment leaves on paper. Read: the key estimate in `289-290-Returns.md`. Open, as the
+  comment says: leg bundles other than theta, and the middle of an expanding period.
+- Issue 277. The comment proposes an extension of `legGen_iff_normOneFixed` to Galois base fields in every rank, with a
+  written proof in `277-Galois.md`. Compiled here: `Orbit277.lean` and `Pack277.lean`, which hold the abstract group,
+  metric, normalizer and product arguments. Ours, compiled here: `Contributed/ours-on-top/GapConj.lean`, the gap identity
+  (1) of the proof's first step, which the comment asked to have scrutinized. The rest of that step is compiled only as
+  abstract lemmas in `Orbit277.lean` (`transfer`, `normalizer`), not for the library's objects. Read, not checked: the
+  rest of section 2 (that `r⁻¹gr` fixes a radial `X`, via `exists_idele` and `log_density_ideleGL`), the labelled product
+  and markers of section 3, the substitution into `radial_le`, and the passage to every rank in section 4. The
+  non-Galois case is open, as the comment says.
+- Issue 290, item 3. Compiled here: `PrimeReturn.GLN.answer290_marked` (`Questions.lean`, on `Marked.lean`). Its
+  `TwoFactor` has the same ten fields as the one in the issue (by reading; no Lean statement compares them). Ours,
+  compiled here: `Contributed/ours-on-top/MarkedLegs.lean` supplies its two hypotheses `m` and `shifted` for `Sht.leg₂`
+  and the library's theta family, a step the comment leaves open. The result is a non-fixed example in a marked sense:
+  the defect is measured on the pulled-back pair over `L`, not on the ambient object. Item 2 of the issue
+  (`HeightOnBothCopies`) is untouched and open.
+- Compiled, not assessed: `Completion.lean` and `Satake.lean`, an analytic comparison that the three comments above do
+  not cite. Nothing about them is restated here.
+
+## manuel-84: marked prime-return composition (issue 290, 2027-01-01 15:56 UTC). Linked, not carried
+
+Source: https://github.com/constantterm/gln/issues/290#issuecomment-8284912941 , with a ZIP attached to the comment
+(https://github.com/user-attachments/files/37082068/Inoke-ATC-Marked-Prime-Return-Composition-2027-01-01.zip ). Nothing
+carried: the dossier's README says "no grant of a new public license is implied". The licence request for the author's
+earlier files (section above) is still pending.
+
+- What it is about: the Galois-valued return laws of paper I of OpenAI's "The arithmetic tensor curve", not this
+  library. The comment says itself that it does not solve the ambient `World` and height problem and does not establish
+  an equivalence with the library.
+- Their claim: for a finite Galois group `G` with inertia subgroup `I` and a Frobenius representative `F`, the averaged
+  return laws satisfy `μ_j * μ_k = μ_(j+k)` for all positive `j`, `k` exactly when `I` is normal in `G` and `FI` is
+  central in `G/I`; at one fixed marking the laws do compose. The dossier reports eight Lean modules and 46,376 exact
+  checks.
+- Checked by hand, ours, not Lean: the two examples for the splitting field of `x³ − x − 1` (group `S₃`). At the
+  unramified prime 5 the identity has probability 1 under `μ_2` and 1/3 under `μ_1 * μ_1`; at the ramified prime 23 the
+  two probabilities are 1/2 and 1/3.
+- Not compiled: the dossier's Lean modules. Its scripts were not run.
+
 ## Natsuki Yamaguchi (GitHub `CYBELYSIA`, Copull.ai): a conditional threshold lemma (issue 238, 2026-12-31 23:10 UTC). Linked, not carried
 
 Source: https://github.com/constantterm/gln/issues/238#issuecomment-8267694431 ; repository
@@ -238,7 +305,10 @@ Nothing carried: that repository declares no licence, so we link its files and d
   and nothing else in this folder depends on them.
 - itzikgolo's comment describes the equivalence `LangTheoremOverIntegers W ↔ LangAllFrames W`, where `LangAllFrames`
   uses an arbitrary frame family at the four places where the statement uses the chosen one. The file it mentions,
-  `Recheck235.lean`, is not attached to the comment; we have not seen it.
+  `Recheck235.lean`, was published later on itzikgolo's fork (branch `frame-independence-235`, commit `7fda600b`,
+  2027-01-01 13:08 UTC, Apache-2.0). Read, not compiled: it states
+  `lang_iff_all_frames : LangTheoremOverIntegers W ↔ LangAllFrames W`; its only import is a module `GLNAll`, which we
+  did not find at the top level of the library or of that branch.
 - Anuja-Khatri's comment links Lean proofs: `lang_iff_all_frames` follows that description and credits it;
   `isPositive_iff_all_frames` (a fifth use of the frame, in `m.IsPositive W`) and `shtukas_all_frames` (the whole
   headline) go beyond it.
