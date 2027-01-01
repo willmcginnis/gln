@@ -52,11 +52,23 @@ in every rank, `legGen L n X ↔ NormOneFixed L n X` (`legGen_iff_normOneFixed_g
 itzikgolo's written proof step by step; we found no error in it, and the non-Galois case is open. `LegsToOne.lean`
 below is the one-place case.
 
+Added last on 2027-01-01: `SqTwoFactor.lean` at the top level (the library's square of a cover field is a `TwoFactor`
+in the sense of upstream issue 290, over that cover field; with no hypothesis for cover fields that have the
+library's `IsCover`, and with one field taken as a hypothesis in general; it imports two library modules,
+`GaussianModel.FormsAsCovers.FibrePowers.Cover.Heights` and
+`GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.AlgebraicClosure.OneLeg`, which the build line below does not
+cover, and was compiled here twice in this form with `-DautoImplicit=false -DsynthInstance.maxHeartbeats=400000`: no
+errors, five axiom reports, the three axioms above), and in `Contributed/ours-on-top/` two files not written by us,
+`WittCompare.lean` and `WittRound2.lean` (GPT-6 Astra through the Codex CLI, at our request; a comparison of the
+library's local Witt vectors with Mathlib's in residue degree one). `COMPARISON.md` describes all three, with the
+reading guides by M. O. Rubinstein's project that pointed us to the square. The same page now states precisely what
+`Grand.Sht` has by way of Frobenius: the library's `Sht.frobenius` is the flow sampled at the multiples of one time.
+
 The Lean and its comments were written by AI models (Claude). No number theorist has read them.
 These paragraphs are about the files at the top level of this folder. `Contributed/` holds other people's files, each
 folder with its author and source, and with its licence where one was supplied (one folder has none and is marked
 licence request pending). Two of those files are also carried with one line changed by us, in `patched-by-us/`, and
-`ours-on-top/` holds ten Lean files of ours; `CONTRIBUTED.md` records the contributed-file checks, and
+`ours-on-top/` holds ten Lean files of ours and two written by another AI model at our request; `CONTRIBUTED.md` records the contributed-file checks, and
 `Contributed/ours-on-top/README.md` also records the `OnePrime.lean` and `LocalCompare.lean` joint compiles.
 The notes are not by, and not endorsed by, the author of the library. Some file headers use working labels
 ("round 2", "direction (A)", "item 4") from the order in which the files were written; the tables below
@@ -151,7 +163,9 @@ By reading and by measurement, not by proof, except where a page cites a Lean fi
   objects one pass over the kernel export detected in its dependency closure.
 - `COMPARISON.md`: the shtuka-named objects in its four columns set against the ingredients of Scholze's Definition 2.5
   (`MainClauses.Defs.Shtuka` is not among them; `OPEN-ITEMS.md` item 9). Its last sections read
-  OpenAI's "arithmetic tensor curve" series and one shtuka-named object of its Lean, and report two joint compiles.
+  OpenAI's "arithmetic tensor curve" series and one shtuka-named object of its Lean, and report two joint compiles
+  and a comparison of Witt-vector rings. It also reads the library's square of a cover field, its fibre powers of
+  `Grand.Sht`, and four further shtuka-named declarations, and reports two measurements on the import graph.
 - `CANDIDATE.md`: the attempt to put the clauses of Definition 2.5 on one object.
 - `WISHLIST.md`: the properties Scholze's notes ask of shtukas over Spec(Z), each set against the
   nearest statement of this library.

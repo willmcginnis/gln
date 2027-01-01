@@ -1,8 +1,10 @@
 # Ours, on top of contributed files
 
-Ten short files of ours. Seven import contributed modules unchanged; `GapConj.lean` imports only the library;
-`OnePrime.lean` and `LocalCompare.lean` import the library and a Lean development that is not this library and is not
-carried here (`OnePrime.lean` also imports `ShtukaNotes/FlowBundles.lean`).
+Twelve files. Ten are short files of ours: seven import contributed modules unchanged; `GapConj.lean` imports only the
+library; `OnePrime.lean` and `LocalCompare.lean` import the library and a Lean development that is not this library and
+is not carried here (`OnePrime.lean` also imports `ShtukaNotes/FlowBundles.lean`). The other two, `WittCompare.lean` and
+`WittRound2.lean` (added 2027-01-01), were written by GPT-6 Astra (OpenAI, through the Codex CLI) at our request and
+compiled again by us; they are described after the list.
 
 - `BaseNonzero.lean`: `ours_in_base_ne_zero`. For every `B : AbelianMotives.Base`, zones `Z'` of `B.L`, sites `S` over
   `Z'.D`, system `W` and `I : W.In S`, some element of `W` has nonzero height. It is the case `q = 1/2`, `t = 1` of
@@ -101,6 +103,21 @@ gauge), none of them constructed; `AtPrime.toRaw`, that given such data every ch
 of the flowed bundle to the lattice of the bundle is a `Shtuka.Raw`; and `AtPrime.trivial`, that the constant standard
 lattice with trivial gauge satisfies `AtPrime`, so the structure does not by itself require dependence on the bundle. We found no candidate in the library for a
 lattice that depends on the bundle.
+
+`WittCompare.lean` and `WittRound2.lean` (added 2027-01-01). Written by GPT-6 Astra (OpenAI, through the Codex CLI) in
+two runs that we started, under these rules: no `sorry`, no new axiom, and anything unproved stated as a named
+hypothesis. We did not write or edit them; the files here are byte-identical to the runs' final outputs. Each was
+compiled by its author's run, then by us from that run's folder, then twice more by us from this folder, with
+`-DautoImplicit=false -DsynthInstance.maxHeartbeats=400000`: no errors; `WittCompare.lean` prints 12 axiom reports and
+`WittRound2.lean` 22, each listing only `propext`, `Classical.choice`, `Quot.sound`. `WittRound2.lean` gives one
+linter warning. `WittCompare.lean` imports `GaussianModel.ArthurParameters.ShtukaModuli.ShtukaFamilies` and the other
+development's `OAI.NumberTheory.Langlands.ArithmeticShtukas.ArithmeticShtuka` (`LEAN_PATH` as for `OnePrime.lean`);
+`WittRound2.lean` imports `GaussianModel.Ramanujan.Tube.WittVectors.Perfect` and two Mathlib modules, and nothing from
+the other development. What they prove, with every hypothesis, is in `../../COMPARISON.md` ("The two Witt-vector
+rings"); what they leave open is in `../../OPEN-ITEMS.md`. In short: in residue degree one the library's
+`RamanujanBound.Witt ι` is isomorphic to Mathlib's `WittVector F.p R`, compatibly with Frobenius, in two
+complementary cases (`WittCompare.exists_comparison`, `ResidueComparison.prime_field_comparison`), and the library's
+`Carrier.Setup` excludes residue degree one (`WittCompare.no_setup_degree_one`).
 
 To check one, compile the imported files first so that Lean can find them (`lean -o <File>.olean <File>.lean` with the
 folder on `LEAN_PATH`, inside `lake env` at the repository root), then the file itself. `ProjectNative238.lean` needs

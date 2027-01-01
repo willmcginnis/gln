@@ -27,6 +27,11 @@ the product family and the pairing in that Lean against the issue's `TwoFactor`,
 (2027-01-01 17:44 UTC, https://github.com/constantterm/gln/issues/277#issuecomment-8287070163 : the Galois case,
 `Contributed/ours-on-top/Galois277.lean`). A licence question of ours is open on the repository of the liuboyangaa
 entry below (2027-01-01 17:44 UTC, https://github.com/liuboyangaa/arithmetic-return-comparison/issues/1 ).
+Two later comments of ours: on issue 288 (2027-01-01 17:58 UTC,
+https://github.com/constantterm/gln/issues/288#issuecomment-8287336902 : the two public statements by the author of the
+lecture notes, and where issues 277, 289 and 290 stand), and on upstream pull request 300, which we did not open
+(2027-01-01 18:03 UTC, https://github.com/constantterm/gln/pull/300#issuecomment-8287429709 : a pointer to
+`COMPARISON.md` for the open board item T9 of the project in the RygtmproAI entry below).
 
 Each statement is marked:
 
@@ -349,3 +354,32 @@ Nothing carried: that repository declares no licence, so we link its files and d
   arbitrary frame family). Its import closure is 5,609 library modules and `FrameAudit.lean` (the repository's
   BUILD.md says 5,610); we did not compile it. Their claim:
   it holds with no assumptions left.
+
+## RygtmproAI: an "understanding" project on a fork (upstream pull requests 299 and 300, 2027-01-01). Linked, not carried
+
+Source: https://github.com/RygtmproAI/gln---continued-w-cc-codex , a fork of the library (Apache-2.0), read at commit
+`74abf16b`; its `understanding/` folder was also proposed upstream as pull requests 299 and 300. Nothing carried.
+
+- What it is: plain-language readings of parts of the library written by AI coding sessions, a ledger of claims, a
+  board of open questions, and two Lean files, a short `understanding/lean/Checks.lean` that prints axiom reports and `understanding/lean/TwoLattices.lean` (289 lines, Mathlib only), which by
+  its own description classifies the Frobenius-stable normalized lattices in a two-dimensional swap example. Their
+  claim, not compiled by us: it builds with the three standard axioms.
+- Read, not checked: its page `T13-two-lattices.md` reads the library's shtuka of a representation as living on an
+  operator algebra with no stable lattice chosen inside the representation. That concerns `ShtukaOf`, not the leg
+  bundles of `Grand.Sht`. Its board item T9, a dictionary against Scholze's notes, was open with no owner at that
+  commit; our comment on pull request 300 points it to `COMPARISON.md`.
+- It does not mention these notes or upstream issues 277 and 288 to 291, in the changes we searched.
+
+## Artus Krohn-Grimberghe (GitHub `artuskg`): four cross-library bridges (a repository, 2026-12-31). Linked, not carried
+
+Source: https://github.com/artuskg/serious-integers-public at commit `a79ca9fa`, folder
+`bridges/2026-12-31-four-lean-bridges/`. Nothing carried: we did not establish the repository's own licence. Its
+README says AI models wrote all proofs and reports and that no human peer review is claimed.
+
+- Read, not compiled: four Lean 4.34.1 files connecting a foundational lower bound of this library
+  (`GaussianFoundations.Seed.Claim`, feeding `Cost.SwapArrayLowerBound`) with the dyadic cycle lower bound of
+  project 12 of the earlier Alpöge release and with `HasFlat` of OpenAI's earlier Birch–Swinnerton-Dyer release
+  (`openai/math` at `0364b3e06d1c`, the release read in `OPENAI-COMPARISON.md`, not the "arithmetic tensor curve"
+  release). Each bridge is checked in its own environment, by the README's account.
+- Bearing here: none on `Grand.Sht` or on any shtuka-named object; the bridges are at the level of that lower bound.
+  Listed so that a reader looking for Lean joining this library to an OpenAI release finds it.
