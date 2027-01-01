@@ -1,7 +1,16 @@
 # Contributed results
 
-Results that other people posted on the two upstream issues these notes opened (238 and 277), with what was checked
-here. Nothing on this page is ours unless it says so. Each statement is marked:
+Results that other people posted on upstream issues 238 and 277, both opened from these notes, with what was checked
+here. Nothing on this page is ours unless it says so.
+
+Upstream threads opened from these notes, all on https://github.com/constantterm/gln : issue 238 (zero height under
+`In`), issue 277 (one-leg flows and independent factors), issue 288 (opened 2027-01-01 07:08 UTC: a height along a leg;
+files `LegHeightNoGo.lean`, `LegHeightFar.lean`, `LegHeightBoth.lean`, `LegHeightDegrees.lean`), and a comment on issue
+277 (2027-01-01 07:08 UTC, https://github.com/constantterm/gln/issues/277#issuecomment-8275595562 : what the two legs
+generate; files `LegsAgreeOnConstants.lean`, `LegsRankOne.lean`, `LegsToOne.lean`). Issue 289 (opened 2027-01-01 07:22 UTC, https://github.com/constantterm/gln/issues/289 ) is on `FrobeniusAgreementRigid.lean`. Those files are
+ours and are described in `README.md`, not on this page.
+
+Each statement is marked:
 
 - **compiled here**: compiled on our machine, with the axiom reports read; against the library at 9924a353 (Lean 4.34.1)
   unless the entry says the modules compile on their own or use only Mathlib. "Who ran what" below says which runs
@@ -24,7 +33,9 @@ and every other file named on this page that uses the library except the two tha
 were also compiled by us. Compiled by us only: `BaseNonzero.lean`, and `ZeroExampleBridge.lean` as a file (its theorem
 was also compiled inside a check file of ours). Compiled in one reviewer run only, not rerun by us: the
 grouped modules of itzikgolo's four archives (23, 11, 15 and 6 modules) and the second target of asystemoffields'
-repository.
+repository. An "automated run" below is likewise a separate run on the same machine, not by us: `TwoFlows.lean` was
+compiled in two automated runs and once more when this version was assembled, and Yamaguchi's file (last section) in one
+automated run only.
 
 The third-party files carried in `Contributed/` are unmodified copies, except the two in `patched-by-us/`. Each author's
 folder has a `SOURCE.md` and the author's licence, except manuel-84's, which had none (licence request pending).
@@ -90,6 +101,13 @@ Source: https://github.com/constantterm/gln/issues/277#issuecomment-8257958822 .
   archive has no theorem of that form for `spec₀`.
 - Not settled by this: whether these families are the intended analogue of partial Frobenius maps, which is the question
   of issue 277 and one for the library's author.
+
+- Ours, compiled here (added 2027-01-01): `Contributed/ours-on-top/TwoFlows.lean`, `spec₀_two_flows`, on top of
+  `OtherSide277.lean`. Under `[World L] [Arith L] [HasField n] [NeZero n]` there is a family `Φ : ℝ × ℝ → ` embeddings of
+  `Prod₀ L n` in itself such that `Φ p` is the flow at time `p.1` through the first copy and at time `p.2` through the
+  second, `Φ 0` is the identity, `Φ p ∘ Φ q = Φ (p + q)`, and `Φ (0, b) = (spec₀ L n).φ b`. So the two one-sided
+  families together form an action of `ℝ × ℝ`. Standard axioms. It uses `Mixed277.commuting_action` and `sht_otherSide`
+  of the contributed file.
 
 ### GLN-Independence (issue 277, 2026-12-31 16:14 UTC)
 
@@ -168,3 +186,35 @@ modules of its first target under `proof/`).
   and `AnyPrime.image_strata` (168 modules, standard axioms), which under `RepresentationHasShtuka W` describe the heights
   that occur at each interior rank on suitable finite alphabets. Not carried, and not restated here.
 - Their claim: the repository's own verification record (a compile and a replay of its declarations in Lean's kernel).
+
+## Natsuki Yamaguchi (GitHub `CYBELYSIA`, Copull.ai): a conditional threshold lemma (issue 238, 2026-12-31 23:10 UTC). Linked, not carried
+
+Source: https://github.com/constantterm/gln/issues/238#issuecomment-8267694431 ; repository
+https://github.com/copull-ai/proofs at commit `3d77d6ae9ec990ba7bae237e851003c703267c3d`, folder
+`certificates/heighted-place-marks/`. Nothing carried: the Lean file and the C checker `heighted_place_mark_cert.c` there are under the author's own
+noncommercial licence (`LicenseRef-NatsukiYamaguchi-Academic-NC-1.0`: academic noncommercial evaluation, no patent
+licence), which is not compatible with offering them under this repository's Apache-2.0 licence; we chose to link and
+not to carry them.
+
+- Compiled here, unmodified, in one automated run: `proof/HeightedPlaceMarkThresholdCore.lean` (4,030 lines, no
+  `import`; SHA-256 `8fea719bcdeaed5cf0da3208da5bac69ddcd9acba90c9e852701d319e0a1faa2`), with Lean 4.34.1, no error. It
+  was read first for commands that run code; none was found. The file prints no axiom report itself. In a copy with
+  `#print axioms` lines appended, ten theorems report that they depend on no axioms: `Marked.Geometry.two_marks`,
+  `Marked.Geometry.one_mark`, `Marked.Geometry.Three.single_threshold`, `Marked.Geometry.Three.at_turn_iff`,
+  `Marked.Geometry.threshold_iff`, `Marked.Geometry.Three.duplicate_failure`, `Marked.Measurement.existence_test`,
+  `Marked.Measurement.image_test`, `Marked.HeightMap.pair_exclusion`, `Marked.HeightMap.single_exclusion`.
+- Not compiled and not run: the two C programs of the folder.
+- Read: the theorems are about an abstract `Geometry` over classes defined in the file itself. Its fields are the
+  hypotheses: modular rank and height, monotone rank, nonnegative height, saturation laws, and a site law for every
+  saturated layer. Nothing in the file refers to the library.
+- Read, against the library: height modularity for sheaves is there (`height_sup_add_inf`). The site law holds for
+  every saturated layer and every nonnegative divisor when saturation is read as `F ↦ sheaf (sat F)`: the saturated
+  layers are then exactly the sheaves of bundles, where the library's `height_inf_ideal` applies (compiled here, a
+  33-line file posted in our reply https://github.com/constantterm/gln/issues/238#issuecomment-8275914399 and not yet
+  a file of this folder). No instance of the file's `Geometry` by the library's sheaves was found.
+- So it is a conditional lemma about the comparison in `ZeroHeightRound3.lean`; until someone instantiates it from the
+  library it adds nothing to the question of issue 238. Their claim, consistent with that: the comment says the site and
+  step laws still have to be verified in a fixed sheaf lattice of the library.
+- The comment links `ZeroHeightRound3.lean` and `ZeroHeightIn.lean` at an earlier commit of this folder; that commit is
+  kept under the tag `shtuka-notes-f1fc6a76` of this fork.
+

@@ -18,8 +18,9 @@ comparator configuration, with the axioms `propext`, `Classical.choice`, `Quot.s
   not been done."
 - Read, in con-ron's source at commit 20a52eab22c5 (its `master` on 2026-12-31), `crates/con-ron-core/src/arena/handle.rs`
   lines 96 and 102: `IDX_CAP = 67108864` (2^26) and `WIDE_CAP = 1073741824` (2^30), constants bounding the index within a
-  tier, the first for every expression constructor except application and the second for application. Not read by us: the
-  earlier commit that the con-ron bundled with Lean v4.37 is built from. These source constants suggest a checker capacity limit rather than a limit of the machine's memory.
+  tier, the first for every expression constructor except application and the second for application. Read 2027-01-01: Lean's
+  build file `src/CMakeLists.txt` at the tags v4.37.0-rc2 and v4.37.1 pins con-ron to commit 45af676e734c, and the same
+  file at that commit has the same two constants on the same lines. So the limits hold for the con-ron that Lean ships. These source constants suggest a checker capacity limit rather than a limit of the machine's memory.
 - What the checks cover, in the page's words: "The statements checked are those of the author’s challenge file. Whether
   they say what their names suggest is a separate question, which these checks do not answer".
 
@@ -29,10 +30,23 @@ Both are their authors' claims, not checked by us, and neither is on Sutherland'
 
 - https://github.com/leanprover/con-ron/issues/5 (opened 2026-12-31 19:27 UTC): a con-ron patched to a wider arena index
   is reported to return successful verdicts on both whole-export checks. Its author says the patch "has been tested
-  empirically but has not been formally reverified".
+  empirically but has not been formally reverified". Read 2027-01-01: the issue says the patch was tested against con-ron
+  `20a52eab`, which GitHub's comparison puts 578 commits after the commit 45af676e734c that Lean v4.37.1 pins. So that run
+  used a later con-ron, not the shipped one with wider handles only.
 - https://github.com/constantterm/gln/issues/4#issuecomment-8243721705 (2026-12-31 04:04 UTC): a composition of checks
   with the unmodified con-ron of Lean 4.37.1 is reported to cover all 2,314,919 declarations and all 3,858 requested
   theorems. Its author says it "gives no standalone verdict for the suffix or for the two original unsplit files".
+
+## Open, and we are not running it
+
+A full con-ron pass on the whole export with an official con-ron release. From the public record above: Sutherland's page
+shows the two con-ron checks without a verdict because the export exceeds con-ron's capacity; con-ron issue 5 reports
+a run of a con-ron patched to a wider arena index, which its author describes as not formally reverified; the comment on gln issue 4
+reports a composition of checks and no standalone verdict on the original files. A full pass therefore needs con-ron's
+limit lifted in a release, or the export split as Sutherland's page describes, or an independent repeat of the patched
+run together with a review of the patch. We have run none of these and do not plan to; anyone with the machine time is
+welcome to. Such a pass would be one more kernel's verdict on the same export, which Lean's own kernel, nanoda and
+con-leche have each accepted according to that page; like them it would say nothing about what the statements mean.
 
 ## Outside threads on the library's statements
 

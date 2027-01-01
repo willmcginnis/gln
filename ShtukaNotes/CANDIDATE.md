@@ -77,6 +77,11 @@ This file stays on the base `L` of `Grand.Sht` and does not build a product.
   `theta t` at the divisor `(h · exp t · log p) • div p` and time `j · log p` is at most `C · h`. This is
   a bound at the primes. It is not an isomorphism away from a graph.
 - `defect_eq_zero_of_isFixed` takes `distAt V Z Z = 0` as a hypothesis.
+- Added 2027-01-01, `FrobeniusAgreementRigid.lean`: in this encoding exact agreement is rigid. A leg bundle whose defect
+  at one nonzero time is zero at every divisor outside a finite set is fixed, and so is one whose defect at one nonzero
+  time is zero at `c p • div p` for all but finitely many primes `p`, when the thicknesses `c p ≥ 0` are not summable.
+  So clause (iii) cannot be met in this encoding by exact vanishing of `defect` off finitely many divisors for a bundle
+  that is not fixed. What is left is approximate agreement, of which `theta_defect_le` is the only statement here.
 
 ## `SquareCandidate.lean`
 
@@ -179,7 +184,7 @@ is there a statement about two distinct factors. The proof is by contradiction a
 and no global point: if every element were fixed by every global point, the growth that the library's
 `Shtuka.Base.exists_independent'` gives over the base could not occur. Whether an adelic element of
 determinant one moves anything is not proved in these top-level files; it is answered affirmatively for `2 ≤ frank n` by
-the contributed file after our edit (see `CONTRIBUTED.md`), with existential witnesses. `frank n = 0` was not examined.
+the contributed file after our edit (see `CONTRIBUTED.md`), with existential witnesses. `frank n = 0` cannot occur: `HasField` carries `fieldRank_pos : 0 < frank` (`GaussianModel/AllRanks/RestrictionOfScalars/NumberFieldDatum.lean`, line 10).
 
 By reading, not compiled: the general lemmas found about the action (`act_const`, `act_multGL`,
 `act_special`) each say that something acts trivially, and no lemma saying the action is faithful was
@@ -206,7 +211,8 @@ are `Sht.leg₁` and `Sht.leg₂` as embeddings of it into `Grand.Sht`, and `Leg
   `g` is the identity when `log |det g| = 0` (`pAct_eq_id`).
 - The two legs agree at an element iff the leg flow fixes it at all times (`agree_iff_fixed`), and the two
   leg images meet only in the image of those elements (`legProdSpec_meet`). That locus contains the
-  constants (`agree_const`). Whether it is exactly the constants is not decided.
+  constants (`agree_const`), and it is exactly the constants (`LegsAgreeOnConstants.lean`, `agree_iff_constant`,
+  added 2027-01-01).
 - For some element the two legs differ, and for some `u` neither `φ₁ u` nor `φ₂ u` is the identity
   (`nondegenerate`).
 - `swap`, the restriction of the library's mirror involution, exchanges the two legs (`swap_fst₀`,
@@ -217,8 +223,11 @@ are `Sht.leg₁` and `Sht.leg₂` as embeddings of it into `Grand.Sht`, and `Leg
   For `Ω'` with `Tensor` and `Complete`: a pair of embeddings lifts iff it has the type of the two legs
   (`exists_lift_iff`), and time shifts of the two legs by any pair of times lift (`exists_lift_shift`).
 - `LegProd` consists of leg functions (`legGen_le_legFunctions`). For `2 ≤ frank n` it is not all of
-  `Grand.Sht` (`legGen_ne_top`). Whether it is all of the leg functions, and whether for `frank n = 1` it
-  is all of `Grand.Sht`, is not decided.
+  `Grand.Sht` (`legGen_ne_top`). It is not all of the leg functions when `frank n = 1`
+  (`LegsRankOne.lean`, `legGen_ne_legFunctions`), so for `frank n = 1`, where every element of `Grand.Sht` is a leg
+  function (`RankOne.lean`), it is not all of `Grand.Sht`. If `Fld n` has a single infinite place it is exactly the leg
+  functions fixed by every `g ∈ linearGL n` with `log |det g| = 0`, in every rank (`LegsToOne.lean`,
+  `legGen_iff_normOneFixed`); with more than one infinite place that is not decided. (Added 2027-01-01.)
 - `LegsProductShtukaData` collects these clauses in one structure, and `grandLegsProduct` fills it. Its
   field `ret`, "the Frobenius at `p` is the time action at `log p`", holds there by definition: `Fr p` is
   defined as `legFrob (log p)`.
@@ -228,6 +237,28 @@ one-parameter family on each alone, the two commuting and composing to the total
 the leg field with a real flow. `LegProd` is not a coproduct of the two legs (`not_lift_same`). No divisor, bundle or leg graph is
 stated on `LegProd`, so clauses (ii) and (iii) are untouched; whether Lean finds `Degrees` or `World`
 instances on `LegProd` was not checked.
+
+## Heights on `Grand.Sht` along the legs (added 2027-01-01)
+
+Lean, compiled; all statements assume `[World L] [Arith L] [HasField n] [NeZero n]`.
+
+- Lean finds `Tensor` and `Complete` instances on `Sht (matrices L) n` and no `Degrees` or `World` instance (compiled
+  here in a check file that is not carried). The library's `Bdl` needs `Degrees`, so no bundle could be stated on
+  `Grand.Sht` itself.
+- `LegHeightNoGo.lean`: no real-valued function on the one-site subobjects of `Sht` both equals `ht Z` on `leg₂ Z` for
+  every bounded `Z` in the leg field and is invariant under `Sht.act g` for `g ∈ linearGL n`; the same along `leg₁` with
+  invariance under `Sht.flow`.
+- `LegHeightFar.lean`: the library's far heights embed `Sht` in an object with a `World` structure. For some far height
+  `H` and constant `c ≥ 1`, first-leg images of leg-field members are neutral after `H.emb` and second-leg images of
+  bounded ones have height `ht Z / c`. That height is not `linearGL`-invariant.
+- `LegHeightDegrees.lean`: `H.emb` pulls back a `Degrees` structure to `Sht` (`farDegrees`), with a packing of height
+  zero and the library's `Invariant`. The other fields of `World` are not proved for it. So a bundle in the sense of
+  `Bdl` can be stated on `Grand.Sht` through this pulled-back structure, in which the first leg has height zero; no
+  `World` structure on `Grand.Sht` is constructed.
+- `LegHeightBoth.lean`: as bare functions, not structures, there is one that is `0` on the first leg and `ht Z` on the
+  second, and one that is `ht Z` on both.
+- On the two-copy object `Prod₀ L n` of `OneSidedGeneric.lean`, the two one-sided families together form an action of
+  `ℝ × ℝ` (`Contributed/ours-on-top/TwoFlows.lean`, on top of a contributed file; see `CONTRIBUTED.md`).
 
 ## `OneSidedGeneric.lean`
 
@@ -289,7 +320,7 @@ covered a small part of the library, and this is not a proof that none exists.
 | --- | --- | --- |
 | (i) legs | the library's `leg₁`, `leg₂` | none in the lattice family; the library's local `Ambient.Shtuka` has the index set `T`; our `GlobalFamily` adds a set of places |
 | (ii) bundle | ours: `LegBundle`, a subobject of the unit object with `Bdl`, with no rank condition | the library's lattice family; the local term we build is `standard`, with identity frames |
-| (iii) Frobenius identification away from the legs | not obtained: a height law and a bound at the primes | the library's `frobenius` field at every good prime, and the local Frobenius condition; the link between the two is an assumed field |
+| (iii) Frobenius identification away from the legs | not obtained: a height law and a bound at the primes; exact vanishing of the defect off finitely many divisors forces a fixed bundle (`FrobeniusAgreementRigid.lean`) | the library's `frobenius` field at every good prime, and the local Frobenius condition; the link between the two is an assumed field |
 | One object with all three | none: `Candidate.lean` and `FlowBundles.lean` build no product; on the library's `SquareField` there is a Frobenius on both factors together, for some time `u` none that is the identity on the first factor and the flow on the second, and no bundle was stated (`SquareCandidate.lean`; for `frank n = 1` the square's two projections coincide, `RankOne.lean`); the same holds in any model in which a leg is the fixed coordinate, and for the left factor of `Joined` (`PartialFrobenius.lean`); on `LegProd`, generated by the two legs, there is a family on each leg alone and no bundle is stated (`LegsProduct.lean`) | none: a container with assumed fields |
 
 No term of `AbsoluteShtukaCandidate` or of `SquareCompletion` is constructed, and no single object in these files carries all
