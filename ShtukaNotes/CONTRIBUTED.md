@@ -1,14 +1,19 @@
 # Contributed results
 
 Results that other people posted on upstream issues 238 and 277, both opened from these notes, with what was checked
-here. Nothing on this page is ours unless it says so.
+here. The last entry is about issue 235, which was not opened from these notes. Nothing on this page is ours unless it
+says so.
 
 Upstream threads opened from these notes, all on https://github.com/constantterm/gln : issue 238 (zero height under
 `In`), issue 277 (one-leg flows and independent factors), issue 288 (opened 2027-01-01 07:08 UTC: a height along a leg;
 files `LegHeightNoGo.lean`, `LegHeightFar.lean`, `LegHeightBoth.lean`, `LegHeightDegrees.lean`), and a comment on issue
 277 (2027-01-01 07:08 UTC, https://github.com/constantterm/gln/issues/277#issuecomment-8275595562 : what the two legs
 generate; files `LegsAgreeOnConstants.lean`, `LegsRankOne.lean`, `LegsToOne.lean`). Issue 289 (opened 2027-01-01 07:22 UTC, https://github.com/constantterm/gln/issues/289 ) is on `FrobeniusAgreementRigid.lean`. Those files are
-ours and are described in `README.md`, not on this page.
+ours and are described in `README.md`, not on this page. Issue 290 (opened 2027-01-01 07:35 UTC,
+https://github.com/constantterm/gln/issues/290 ) asks what an object with two independent factors and a partial
+Frobenius on each should satisfy (item 16 of `OPEN-ITEMS.md`). A comment of ours on issue 291, which we did not open
+(2027-01-01 12:18 UTC, https://github.com/constantterm/gln/issues/291#issuecomment-8280821038 ), points to
+`COMPARISON.md`, to issues 288 to 290 and to the frame results of the last entry below.
 
 Each statement is marked:
 
@@ -29,13 +34,14 @@ IO were left out and never run, and no script from any archive was run.
 Who ran what. A "reviewer run" is a separate automated run on the same machine. Compiled in a
 reviewer run and then again by us, with the same result: the native tests of the three follow-up archives (`Bridge238`,
 `Dichotomy238`, `ProjectNative238`, `OtherSide277`, `SLCheck`, `SLNative`, `AreaSquare`), asystemoffields' 18 modules,
-and every other file named on this page that uses the library except the two that follow; manuel-84's seven modules
+and every other file named on this page that uses the library except the two that follow and the files of the last
+section (issue 235), whose checks are stated there; manuel-84's seven modules
 were also compiled by us. Compiled by us only: `BaseNonzero.lean`, and `ZeroExampleBridge.lean` as a file (its theorem
 was also compiled inside a check file of ours). Compiled in one reviewer run only, not rerun by us: the
 grouped modules of itzikgolo's four archives (23, 11, 15 and 6 modules) and the second target of asystemoffields'
 repository. An "automated run" below is likewise a separate run on the same machine, not by us: `TwoFlows.lean` was
-compiled in two automated runs and once more when this version was assembled, and Yamaguchi's file (last section) in one
-automated run only.
+compiled in two automated runs and once more when this version was assembled, and Yamaguchi's file (the section before the last) in
+one automated run only.
 
 The third-party files carried in `Contributed/` are unmodified copies, except the two in `patched-by-us/`. Each author's
 folder has a `SOURCE.md` and the author's licence, except manuel-84's, which had none (licence request pending).
@@ -210,11 +216,38 @@ not to carry them.
 - Read, against the library: height modularity for sheaves is there (`height_sup_add_inf`). The site law holds for
   every saturated layer and every nonnegative divisor when saturation is read as `F ↦ sheaf (sat F)`: the saturated
   layers are then exactly the sheaves of bundles, where the library's `height_inf_ideal` applies (compiled here, a
-  33-line file posted in our reply https://github.com/constantterm/gln/issues/238#issuecomment-8275914399 and not yet
-  a file of this folder). No instance of the file's `Geometry` by the library's sheaves was found.
+  33-line file posted in our reply https://github.com/constantterm/gln/issues/238#issuecomment-8275914399 and now
+  `SiteLawSaturated.lean` in this folder). No instance of the file's `Geometry` by the library's sheaves was found.
 - So it is a conditional lemma about the comparison in `ZeroHeightRound3.lean`; until someone instantiates it from the
   library it adds nothing to the question of issue 238. Their claim, consistent with that: the comment says the site and
-  step laws still have to be verified in a fixed sheaf lattice of the library.
+  step laws still have to be verified in a fixed sheaf lattice of the library. The site law is the one settled above; the
+  step laws we have not compiled.
 - The comment links `ZeroHeightRound3.lean` and `ZeroHeightIn.lean` at an earlier commit of this folder; that commit is
   kept under the tag `shtuka-notes-f1fc6a76` of this fork.
 
+## itzikgolo and Anuja Khatri (GitHub `Anuja-Khatri`): independence of the chosen frame in the shtuka headline (issue 235, 2026-12-31 and 2027-01-01). Linked, not carried
+
+Sources: https://github.com/constantterm/gln/issues/235#issuecomment-8247309209 (itzikgolo, 2026-12-31 07:12 UTC) and
+https://github.com/constantterm/gln/issues/235#issuecomment-8273421909 (Anuja-Khatri, 2027-01-01 04:53 UTC); repository
+https://github.com/Anuja-Khatri/consilience-gln-statement-map at commit `d7a33b66`, folder `frame_independence/`.
+Nothing carried: that repository declares no licence, so we link its files and do not copy them.
+
+- What it is about: the library's `GalRep.frame` is one choice among many, and the headline `AbelianMotives.Shtukas`
+  uses it. itzikgolo's result says the clause `LangTheoremOverIntegers` does not depend on that choice; Anuja-Khatri's says it for
+  the whole headline. They do not bear on `Grand.Sht` or its legs,
+  and nothing else in this folder depends on them.
+- itzikgolo's comment describes the equivalence `LangTheoremOverIntegers W ↔ LangAllFrames W`, where `LangAllFrames`
+  uses an arbitrary frame family at the four places where the statement uses the chosen one. The file it mentions,
+  `Recheck235.lean`, is not attached to the comment; we have not seen it.
+- Anuja-Khatri's comment links Lean proofs: `lang_iff_all_frames` follows that description and credits it;
+  `isPositive_iff_all_frames` (a fifth use of the frame, in `m.IsPositive W`) and `shtukas_all_frames` (the whole
+  headline) go beyond it.
+- Compiled here, unmodified: `frame_independence/FrameAudit.lean`, with Lean 4.34.1 against the library at 9924a353, no
+  error and no `sorry`. `ZAt_frame`, `isPositive_iff_all_frames` and `lang_iff_all_frames` report only `propext`,
+  `Classical.choice`, `Quot.sound`. The last two carry the class hypotheses written in their statements. The file was
+  read first for commands that run code; none was found. One library module it imports,
+  `Motives.AbelianVarieties.Shtukas.Positivity.Statement`, was not in our main build and was compiled here unmodified.
+- Read, not compiled: `frame_independence/FrameAuditHeadline.lean` (`shtukas_all_frames`, the whole headline with an
+  arbitrary frame family). Its import closure is 5,609 library modules and `FrameAudit.lean` (the repository's
+  BUILD.md says 5,610); we did not compile it. Their claim:
+  it holds with no assumptions left.

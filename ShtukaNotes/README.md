@@ -36,6 +36,11 @@ the eight that are posted upstream (all but `LegsBase.lean`) were also compiled 
 the posts. `LegsProduct.lean` differs from the previous version of this folder in two sentences of its header comment
 that said "not decided"; it was recompiled.
 
+Added later on 2027-01-01: `SiteLawSaturated.lean`, the 33-line file posted in our reply on upstream issue 238
+(https://github.com/constantterm/gln/issues/238#issuecomment-8275914399 ). It is byte-identical to the posted text, imports one library
+module (`GaussianModel.Foundations.Sheaves.Basic`), was compiled here with no option, and ends with three
+`#print axioms` lines; each report lists only the three axioms above, and there is no `sorry`.
+
 The Lean and its comments were written by AI models (Claude). No number theorist has read them.
 These paragraphs are about the files at the top level of this folder. `Contributed/` holds other people's files, each
 folder with its author and source, and with its licence where one was supplied (one folder has none and is marked
@@ -84,7 +89,8 @@ All nine files assume `[World L] [Arith L] [HasField n]`, and all but `LegsBase.
 
 ## The lattice statement at zero height
 
-These files are about a `HeightedPlaceSystem W`. `ZeroHeightCurve.lean` shows that `W.ht` is not identically zero when
+Except for `SiteLawSaturated.lean`, which concerns the ambient sheaf lattice, these files are about a
+`HeightedPlaceSystem W`. `ZeroHeightCurve.lean` shows that `W.ht` is not identically zero when
 `RepresentationHasShtuka W` holds (under `[StateTheory] [ElementFunctorNoiseTheory]`), or when `W` has `HasScaling`
 (there neither class is a hypothesis). None of them decides whether a `W`
 satisfying `In` alone can have `W.ht` identically zero. Third-party files compiled here and carried under `Contributed/` do:
@@ -98,6 +104,7 @@ it cannot for sites over a `Base`, and it can in general (item 1 of `OPEN-ITEMS.
 | `ZeroHeightObstruction.lean` | Replacing `ht` by 0 in `W` and keeping every other field gives a `HeightedPlaceSystem` exactly when three conditions named in the file hold (`exists_zeroed_iff`); they hold when `W.ht` is already identically zero. Given `I : W.In S`, the zeroed system has an `In` structure with the same `sub` iff `W.ht` was already identically zero (`zeroed_in_iff`); in the proof every field of `In` is reused except `ht_eq`. If `W.ht` is identically zero: every reduction is injective on the elements and on the flags of a finite nonempty domain, and under `Scaling.TheoremC W`, with the hypotheses listed in `theoremC_global`, `Scaling.horizontal W w C (p * s) ((W.frob ω)⁻¹ * σ) = Scaling.horizontal W w C s σ`. Three contrapositive criteria, each giving `∃ Ω X, W.ht X ≠ 0`. |
 | `ZeroHeightCurve.lean` | `exists_ht_ne_zero_of_theoremD`: under `[StateTheory] [ElementFunctorNoiseTheory]`, every `HeightedPlaceSystem` `W` with `RepresentationHasShtuka W` has an element of nonzero height (`not_theoremD_of_ht_zero`: a `W` whose height is zero everywhere does not satisfy `RepresentationHasShtuka W`). There is no hypothesis on a representation: the file constructs what it needs for the library's Tate representation of y² = x³ − x at ℓ = 3 (`exists_cm_data`), namely the base Frobenius at 7, a Frobenius at the place of norm 5, the point count there (`card_point_cmModel`, by `decide` over `ZMod 5`) and complex multiplication (x, y) ↦ (−x, ιy) (`cmFun_add`, `exists_cm_matrix`). Corollaries: `exists_ht_ne_zero_of_hasShtukas` (`[StateTheory] [ElementFunctorNoiseTheory] [HeightAverageLaws]`, `[W.HasShtukas]`); `exists_ht_ne_zero_of_hasScaling` (`[W.HasScaling]` only, the theory classes being instances of the library); `exists_in_ht_ne_zero` (for every `B : AbelianMotives.Base`, some sites `S` and some `W` with `Nonempty (W.In S)` and an element of nonzero height). Intermediate statements kept in the file, each with hypotheses on a representation that the later ones discharge: `exists_ht_ne_zero_of_galois`, `exists_ht_ne_zero_of_cm_rat`, `exists_ht_ne_zero_of_cm_min`, `exists_ht_ne_zero_of_isTateRep`, `exists_ht_ne_zero_of_cmCurve`. The relations used are those listed in the second reply to upstream issue 238. A later comment by the same person attaches an archive, compiled here (`OPEN-ITEMS.md` item 1(b), `CONTRIBUTED.md`); this file does not use it. The file repeats `DerivedFlagsClosed.lean` so that it stands alone. Nothing here treats a `W` with `In` alone. |
 | `ZeroHeightRound3.lean` | About `Theta.Mx.Avg.core A V u U` with nonnegative, pairwise disjoint divisors `V a`. Put `phi Y := u * rk Y - ∑ a ∈ A, (rk Y - rk (U a ⊓ Y)) * ddeg (V a)`. `phi` is supermodular. If the marks `U a` and the core are neutral, the core maximises `phi` over all neutral `Y` (`core_maximizes`). For neutral marks, if some sheaf `G ≤ marked A V U` has `phi Y < u * rk (sat G) - height G` for every neutral `Y`, the core is not neutral (`not_neutral_core_of_gain`); for marks `I.sub a` with `I : W.In S` this gives `∃ Ω' X, W.ht X ≠ 0` (`exists_ht_ne_zero_of_gain`). For neutral marks, a sheaf `G ≤ marked A V U` whose saturation is independent of every mark has `u * rk (sat G) - height G ≤ max 0 (u - ∑ a ∈ A, (1 - rk (U a)) * ddeg (V a))` (`no_gain_of_indep'`); `no_gain_off_sites` is the case of a saturation supported off the sites of an embedding. An element of the image of `sub` supported off the sites is `⊥` or `⊤`. The core is fixed by every automorphism fixing the marks. Forms of the three criteria that name the pair or flag carrying the nonzero height. A comment in the file says the library's kernel and code objects are supported off the sites; that is by reading and is not proved there. |
+| `SiteLawSaturated.lean` | About the library's sheaf lattice, under `[World L] [Core L]` and a finite index type. A sheaf `F` with `sheaf (sat F) = F` has `height F = ht (sat F)` (`height_eq_ht_sat`). For such `F` and every divisor `V ≥ 0`: `height (F ⊓ (ideal V).pow ι) = height F + rk (sat F) * ddeg V` (`height_inf_ideal_of_saturated`), by the library's `height_inf_ideal`. `sheaf (sat F) = F` holds iff `F = sheaf X` for some `X` with `Bdl X` (`saturated_iff`). Written for the site law asked about in the Yamaguchi entry of `CONTRIBUTED.md`; it does not instantiate that entry's `Geometry`. Posted in a comment on upstream issue 238. |
 
 ## An attempt to put Definition 2.5 on one object
 
@@ -141,8 +148,8 @@ By reading and by measurement, not by proof, except where a page cites a Lean fi
   their files are carried under `Contributed/`. It records that the question `OneSidedGeneric.lean` leaves undecided
   (a family on the first copy alone of `spec₀`) is answered yes by one of those files. The docstrings of
   `OneSidedGeneric.lean` still say "Not decided here": that file is unchanged since the version of 2026-12-31, and
-  `CONTRIBUTED.md` supersedes that sentence. The page also lists the upstream threads these notes opened and one
-  proof that is linked and not carried.
+  `CONTRIBUTED.md` supersedes that sentence. The page also lists the upstream threads these notes opened and
+  proofs that are linked and not carried.
 - `VERIFICATION-STATUS.md`: where the machine checks of the library stand, by reading only.
 
 ## Scholze's notes
