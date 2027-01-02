@@ -61,10 +61,12 @@ repository. An "automated run" below is likewise a separate run on the same mach
 compiled in two automated runs and once more when this version was assembled, and Yamaguchi's file (the section before the last) in
 one automated run only. itzikgolo's 13 GLN-ATC-Bridges modules were compiled in one automated run only; `ThetaReturn.lean`,
 `MarkedLegs.lean`, `GapConj.lean`, `OnePrime.lean`, `Galois277.lean` and `LocalCompare.lean` of `ours-on-top/` in one
-automated run and once more by us.
+automated run and once more by us. Of `ours-on-top/`, `ZeroHeightReductions.lean` was
+compiled in three automated runs, the last from this folder, and `AgreeThenSeparate.lean`, in its present form, in two
+automated runs from this folder.
 
 The third-party files carried in `Contributed/` are unmodified copies, except the two in `patched-by-us/`. Each author's
-folder has a `SOURCE.md` and the author's licence, except manuel-84's, which had none (licence request pending).
+folder has a `SOURCE.md` and the licence the author chose; manuel-84 gave it in a later comment (section below).
 `ours-on-top/` is ours. The
 large "grouped" modules of each archive (copies of library material that the authors use to check their arguments
 without the library) are not carried, for size; `SOURCE.md` gives the archive link and hash.
@@ -159,7 +161,13 @@ Source: https://github.com/constantterm/gln/issues/277#issuecomment-8259261208 .
 ## manuel-84: finite-height arithmetic witness (issue 238, 2026-12-31 10:02 UTC)
 
 Source: https://github.com/constantterm/gln/issues/238#issuecomment-8250831167 . Folder:
-`Contributed/manuel-84-Finite-Height-Arithmetic-Witness/`. **Licence request pending. No licence was attached and permission has not been granted; issue 238 is the venue for the request. The files will be removed or relicensed according to the author's answer.**
+`Contributed/manuel-84-Finite-Height-Arithmetic-Witness/`. Licence: Apache-2.0, granted by
+the author for the seven Lean modules on 2027-01-01 (22:24 UTC) in
+https://github.com/constantterm/gln/issues/238#issuecomment-8292400194 ; the author asks for
+"a credit to Manuel Persico (Inoke srl), with AI assistance acknowledged". The archive has no licence file, so the
+`LICENSE` in that folder is the standard text, added by us. The grant names only the seven modules, and the `LICENSE`
+applies to those; the author's `README.md` and `SHA256SUMS` are carried as before, with credit and no stated licence, and
+will be removed if the author asks.
 
 - Compiled here: the seven modules (namespace `Height11`, Mathlib only) compile against the library's Mathlib version;
   every axiom report printed, for 31 of its theorems, lists only standard axioms.
@@ -173,6 +181,58 @@ Source: https://github.com/constantterm/gln/issues/238#issuecomment-8244314677 .
 
 - Read: each library declaration the sketch names exists with the statement it relies on; its deductions were not
   checked and it is not formalised. See `OPEN-ITEMS.md` item 1(a).
+
+## jaradfor: zero height and reductions (issue 238, 2027-01-01 21:54 UTC)
+
+Source: https://github.com/constantterm/gln/issues/238#issuecomment-8291841195 . Nothing carried. The comment argues that
+two observations, equal reductions at one place and depth and unequal reductions at another, cannot both come from
+objects of height zero, and asks whether over a `Base` two objects can agree at one depth and separate at a greater depth
+at the same place. The comment reports the author's own Lean check, earlier than ours, that no system of identically
+zero height reproduces the two observations; we found no file for it in the comment or in the repository below.
+
+- Ours, compiled here: `Contributed/ours-on-top/ZeroHeightReductions.lean`, for any `HeightedPlaceSystem` `W` and any
+  finite nonempty `Ω`. The argument of the first two statements is jaradfor's; the Lean is ours.
+  - `eq_of_red_eq`: if `W.ht X = 0`, `W.ht Y = 0` and the reductions of `X` and `Y` are equal at one place and one depth,
+    then `X = Y`. (`ZeroHeightObstruction.lean` has the version in which `W.ht` is zero on every element.)
+  - `positive_of_agree_of_separate`: if the reductions of `X` and `Y` are equal at one place and depth and different at
+    some place and depth, then `X` or `Y` has nonzero height, and some `Z` on the same `Ω` has finite positive height.
+  - `depth_lt`: at one place, if `X` and `Y` have equal reductions at depth `Δ` and different ones at `Δ'`, then
+    `Δ < Δ'`.
+- Ours, compiled here: `Contributed/ours-on-top/AgreeThenSeparate.lean`, `base_agreeThenSeparate`. For every
+  `B : AbelianMotives.Base`, sites `S` over `B.zones.D`, system `W` and `I : W.In S`, there are a finite nonempty `Ω`,
+  `X` and `Y` in `W.L Ω` of finite height, a place `ω` and a depth `Δ > 0` such that the reductions of `X` and `Y` at `ω` are
+  equal at depth 0 and different at depth `Δ`. Depth 0 is the library's own: the rank of a meet of two reductions there is
+  the limit of its values at depths tending to 0 from above (`tendsto_meet`). The statement is existence only; no `Ω`,
+  place or depth is named. It rests on the library's exact Frobenius law at depth 0 (`HasStages.theoremC`) and its
+  `liouville` inequality, and on itzikgolo's `canonical_windows` and `arithmetic_closed` (`ProjectNative238.lean`).
+- So the comment's question has the answer yes if depth 0 counts as the first depth. Agreement at a positive depth is
+  open (`OPEN-ITEMS.md` item 17).
+- Their claim: two graphs on the integral Tate chart of the repository below show such a pair of observations. The comment
+  says that no realization of them in this library has been constructed. It mentions an attached Lean extension,
+  `cp_graphs`; we found no attachment in the comment and no such name in the repository at the commit below.
+
+## jaradfor (Jarad Forristal): Absolute Shtukas over Spec ℤ (a repository). Linked, not carried
+
+Source: https://github.com/jaradfor/absolute-shtukas at commit `9c85d015a46ff924aca9429c6955764504c182b5` (2027-01-01
+21:52 UTC; the repository was created on 2026-12-26). Nothing carried. Licence: there is no licence file in the
+repository; the PDF of Volume I states text CC BY 4.0 and code MIT. Seven preprints; the author discloses AI use and says
+they await independent review. Read selectively (the repository's pages, its `tate-chart/` statements, parts of Volumes I,
+II and V); none of the repository's Lean was compiled by us.
+
+- Their claim: a space attached to each scheme over ℤ, with a real flow whose return at time `log p` is Frobenius, and
+  bundles with a bounded meromorphic comparison along the flow (Volume I, Theorem 20.1); and, over a characteristic-`p`
+  perfectoid base, a comparison with the one-leg shtukas of Scholze and Weinstein (Volume II, Section 16). The
+  repository says that no end-to-end Lean verification of the volumes is claimed.
+- Read, not compiled: the statement of its Lean theorem `cp_table` (`tate-chart/ChartTest.lean`; Lean 4.36.0 and its own
+  Mathlib revision). For each prime `p`, over the ring of integers of `ℂ_p`, it says that the `i`-th Frobenius translate
+  of a cyclotomic element generates the kernel of Fontaine's map composed with `i` inverse Frobenius maps, and that the
+  rank-one comparison it defines is invertible on an open exactly when the open misses that locus. It is local at `p`; its
+  README leaves the global construction over Spec ℤ outside the theorem.
+- Its five-column table of shtukas adapts the table of our `COMPARISON.md`, with credit, and adds a column for its own
+  Tate chart.
+- Their claim, not checked by us: Volume V, Theorem B, is offered as a counterexample to Conjecture 13.7 of Scholze's
+  "Gestalten" lectures. By the author's own account the consequence for the conjecture is conditional: the intended moduli
+  object has to classify the family constructed there, and its comparison map has to carry a law.
 
 ## asystemoffields: a zero-height example (issue 238, 2026-12-31 14:28 UTC), Apache-2.0
 
@@ -261,8 +321,8 @@ https://github.com/constantterm/gln/issues/277#issuecomment-8285731087 (all 2027
 
 Source: https://github.com/constantterm/gln/issues/290#issuecomment-8284912941 , with a ZIP attached to the comment
 (https://github.com/user-attachments/files/37082068/Inoke-ATC-Marked-Prime-Return-Composition-2027-01-01.zip ). Nothing
-carried: the dossier's README says "no grant of a new public license is implied". The licence request for the author's
-earlier files (section above) is still pending.
+carried: the dossier's README says "no grant of a new public license is implied". The Apache-2.0 grant of 2027-01-01
+(section above) names only the seven modules of the author's earlier comment and does not cover this dossier.
 
 - What it is about: the Galois-valued return laws of paper I of OpenAI's "The arithmetic tensor curve", not this
   library. The comment says itself that it does not solve the ambient `World` and height problem and does not establish

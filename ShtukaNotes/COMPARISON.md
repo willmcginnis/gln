@@ -7,11 +7,13 @@ legs, all over a base scheme. The notes discuss the moduli space of such objects
 separately. They present a theory over Spec(Z) as a dream that the author cannot currently construct.
 By our reading of the file dated 2026-12-29 (nine sections, ending at a Christmas break), the numbered definitions are
 for function fields, for the p-adic pieces and for the real piece; we found no definition of a shtuka over Spec(Z) as a
-whole in it, and its Lecture VI speaks of an "updated dream" for the global space.
+whole in it, and its Lecture VI restates what is hoped for in the global space.
 
 Two public statements by the notes' author concern this library. Footnote 6 of the notes (the file served on
-2027-01-01, unchanged since the version described in `README.md`) says that a proposed definition of shtukas over
-Spec(Z) has appeared, points to this library, and says its relation to the course is "not clear to me". The same
+2027-01-01, unchanged since the version described in `README.md`) says that, independently and while the course was
+under way, a proposed definition of shtukas over Spec(Z) appeared which, through very heavy use of AI, resolves nearly
+all the questions raised before it; it points to this library, and it says that the relation to the course is "not clear
+to me". The same
 author's MathOverflow answer https://mathoverflow.net/a/519575 (posted 2026-12-10, last edited 2026-12-29 10:05 UTC)
 says that, as far as its author understood L. Alpöge, "absolute shtuka" means the hypothetical object that the answer
 calls a shtuka over Spec(Z); its edit dated 29.12.26 says the announced definition seems to be in this library's repository and,
@@ -196,7 +198,8 @@ and Section 16.4 of that volume asserts a Frobenius acting on one coordinate onl
 scope note says that no end-to-end Lean verification of the volumes is claimed. Of its Lean, we
 compiled only files deposited with Volume III, earlier and not for this page; the record of that
 compile is local and is not published in this folder. Nothing on this page
-compares its objects with this library's.
+compares its objects with this library's. The repository now has a table of its own that adapts the one above, with
+credit, and adds a column for a local chart at each prime; `CONTRIBUTED.md` has an entry on it (added 2027-01-01).
 
 ## A paper series by OpenAI
 

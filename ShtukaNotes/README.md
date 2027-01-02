@@ -64,11 +64,16 @@ library's local Witt vectors with Mathlib's in residue degree one). `COMPARISON.
 reading guides by M. O. Rubinstein's project that pointed us to the square. The same page now states precisely what
 `Grand.Sht` has by way of Frobenius: the library's `Sht.frobenius` is the flow sampled at the multiples of one time.
 
+Added in a further batch on 2027-01-01, after a comment by jaradfor on upstream issue 238, in
+`Contributed/ours-on-top/`: `ZeroHeightReductions.lean` and `AgreeThenSeparate.lean`, on when two objects have equal
+reductions. `CONTRIBUTED.md` states what they prove and whose argument it is, `Contributed/ours-on-top/README.md` how
+they were compiled, and item 17 of `OPEN-ITEMS.md` what is left open. The same batch records that manuel-84 has
+put the seven carried modules under Apache-2.0.
+
 The Lean and its comments were written by AI models (Claude). No number theorist has read them.
 These paragraphs are about the files at the top level of this folder. `Contributed/` holds other people's files, each
-folder with its author and source, and with its licence where one was supplied (one folder has none and is marked
-licence request pending). Two of those files are also carried with one line changed by us, in `patched-by-us/`, and
-`ours-on-top/` holds ten Lean files of ours and two written by another AI model at our request; `CONTRIBUTED.md` records the contributed-file checks, and
+folder with its author, source and licence. Two of those files are also carried with one line changed by us, in `patched-by-us/`, and
+`ours-on-top/` holds twelve Lean files of ours and two written by another AI model at our request; `CONTRIBUTED.md` records the contributed-file checks, and
 `Contributed/ours-on-top/README.md` also records the `OnePrime.lean` and `LocalCompare.lean` joint compiles.
 The notes are not by, and not endorsed by, the author of the library. Some file headers use working labels
 ("round 2", "direction (A)", "item 4") from the order in which the files were written; the tables below
@@ -82,7 +87,7 @@ which is not in this folder and is not needed.
 | `SimpleDatum.lean` | For `α ≠ 0` and `b < a`: `FramedDatum.simple g α b a` satisfies `IsSimple`, and its bar satisfies `ShtukaCondition` for every dense subgroup, with legs `![b, a]`. |
 | `ShtukaConditionGeneral.lean` | Every band function satisfies `ShtukaCondition`, for every dense subgroup, when its legs are listed in strictly increasing order with their own nonzero types. For subgroup `⊤`, the zero function satisfies it with no legs, whereas a bar with `α ≠ 0` and `b < a` fails with no legs. |
 | `NonzeroShtukaNumbers.lean` | No chain in the tube has value zero. For every `Y : Grand.Shtukas n`, `Y.numbers.num ≠ 0`. |
-| `ModuleStructureForced.lean` | Any two `ℤ_[ℓ]`-module structures on `V` compatible with its `ℚ_[ℓ]`-structure act identically, so that argument of `RepresentationHasShtuka` carries no lattice. |
+| `ModuleStructureForced.lean` | Any two `ℤ_[ℓ]`-module structures on `V` compatible with its `ℚ_[ℓ]`-structure act identically, so that argument of `RepresentationHasShtuka` carries no lattice. The question and the reading that the statement allows the same witnesses for two lattices in one `V` are jaradfor's (upstream issue 167); the Lean is ours. |
 
 ## The two legs of `Grand.Sht`
 

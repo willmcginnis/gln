@@ -1,7 +1,7 @@
 # Ours, on top of contributed files
 
-Twelve files. Ten are short files of ours: seven import contributed modules unchanged; `GapConj.lean` imports only the
-library; `OnePrime.lean` and `LocalCompare.lean` import the library and a Lean development that is not this library and
+Fourteen files. Twelve are short files of ours: eight import contributed modules unchanged; `GapConj.lean` and
+`ZeroHeightReductions.lean` import only the library; `OnePrime.lean` and `LocalCompare.lean` import the library and a Lean development that is not this library and
 is not carried here (`OnePrime.lean` also imports `ShtukaNotes/FlowBundles.lean`). The other two, `WittCompare.lean` and
 `WittRound2.lean` (added 2027-01-01), were written by GPT-6 Astra (OpenAI, through the Codex CLI) at our request and
 compiled again by us; they are described after the list.
@@ -67,6 +67,21 @@ compiled again by us; they are described after the list.
   to that development's gauges carrying the library's `σ` to its Frobenius, and a chain of its modifications from the
   lattices of `σ g` to the lattices of `g`; then a library path gives a raw shtuka with identity clutch whose matrix
   in the frame `φ g` is the image under `φ` of the library's relative position. See `../../COMPARISON.md`.
+- `ZeroHeightReductions.lean` (added 2027-01-01): for any `HeightedPlaceSystem` and any finite nonempty `Ω`.
+  `eq_of_red_eq`: two objects of height zero with equal reductions at one place and depth are equal.
+  `positive_of_agree_of_separate`: agreement at one place and depth with separation at some place and depth forces nonzero
+  height on one of the two, and an object of finite positive height on the same `Ω`. `depth_lt`: at one place a separating
+  depth is larger than every depth of agreement. `exists_separation`: distinct objects of equal rank and finite height
+  have different reductions at some place of any given measurable set of places of nonzero measure, at some positive depth.
+  The argument of the first two is jaradfor's (https://github.com/constantterm/gln/issues/238#issuecomment-8291841195 ).
+- `AgreeThenSeparate.lean` (added 2027-01-01): `base_agreeThenSeparate`. For every `B : AbelianMotives.Base`, sites `S`
+  over `B.zones.D`, system `W` and `I : W.In S`, some finite nonempty `Ω` has two objects of finite height whose reductions
+  at one place are equal at depth 0 and different at some positive depth. Depth 0 is the library's own: ranks of meets of
+  two reductions there are the limits of their values at depths tending to 0 from above (`tendsto_meet`). Existence only.
+  `agreeThenSeparate_of_tables` is the same for any zones with the library's `HasTables`, and
+  `agreeThenSeparate_of_scaling` for any `W` with `HasScaling` and `Scaling.TheoremC W`. It imports
+  `ZeroHeightReductions.lean` and `ProjectNative238.lean` of `../itzikgolo-GLN-238-Spectrum/`, and uses the latter's
+  `canonical_windows` and `arithmetic_closed`; the result rests on that contributed file.
 
 `ThetaReturn.lean`, `MarkedLegs.lean` and `GapConj.lean` were compiled here in one automated run and once more by us, each with
 `-DsynthInstance.maxHeartbeats=400000`: no errors; every axiom report lists the same three axioms. For `ThetaReturn.lean`
@@ -87,6 +102,13 @@ imports); library modules outside the build line of `../../README.md` must be co
 `-DautoImplicit=false -DsynthInstance.maxHeartbeats=400000`: no errors; four axiom reports, the same three axioms.
 `LEAN_PATH` needs the folder holding the 61 compiled modules of the other development (as for `OnePrime.lean`) before
 the library's own entries; it imports `GaussianModel.ArthurParameters.ShtukaModuli.ShtukaFamilies` from the library.
+
+`ZeroHeightReductions.lean` and `AgreeThenSeparate.lean`: the first compiled in three automated runs, the last from this
+folder, the second in its present form in two, both from this folder (it differs from the version compiled before only in
+comments), with `-DautoImplicit=false -DsynthInstance.maxHeartbeats=400000`: no errors; four axiom reports each, the same three
+axioms; the first file gives one deprecation warning. `LEAN_PATH` needs, before the library's own entries, the folder
+holding the compiled `ZeroHeightReductions` and the folder holding the compiled `ProjectNative238` (compile the carried
+file first, unmodified, with the option given at the end of this page).
 
 `OnePrime.lean` (added 2027-01-01) is a joint test with OpenAI's Lean (https://github.com/openai/math at commit
 `a2bbc6fd`, folder `lean/`; Lean 4.34.1 and the same Mathlib revision as this library). It imports

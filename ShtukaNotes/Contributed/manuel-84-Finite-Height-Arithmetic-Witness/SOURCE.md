@@ -1,6 +1,13 @@
 # Source
 
-**Licence request pending. No licence was attached and permission has not been granted; issue 238 is the venue for the request. The files will be removed or relicensed according to the author's answer.** Until then they are kept here with credit.
+Licence: Apache-2.0, granted by the author on 2027-01-01 (22:24 UTC) in https://github.com/constantterm/gln/issues/238#issuecomment-8292400194 for the
+seven Lean modules of the comment below. The author asks for "a credit to Manuel Persico (Inoke srl), with AI assistance acknowledged".
+The archive has no licence file; `LICENSE` in this folder is the standard Apache-2.0 text, added by us.
+The grant names only the seven Lean modules, and `LICENSE` applies to those (the files under `proof/`). The author's
+`README.md` and `SHA256SUMS` are carried as before, with credit and no stated licence, and will be removed if the author
+asks.
+
+Credit: Manuel Persico (Inoke srl), with AI assistance.
 
 Author: GitHub user `manuel-84`. Posted 2026-12-31 10:02 UTC in https://github.com/constantterm/gln/issues/238#issuecomment-8250831167
 
