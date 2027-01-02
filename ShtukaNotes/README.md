@@ -81,6 +81,10 @@ entries for work that is linked and not carried). In `COMPARISON.md` and `WISHLI
 something of another kind stands in for a leg, a bundle, a Frobenius or a local system, the verdict is now "analogue";
 the legs of the local objects and the local moduli spaces are rated "partly".
 
+Added later on 2027-01-02, by reading only: in `COMPARISON.md`, which clauses of `ShtukaOf` the library's proof takes from
+`IsShtuka`, and what the library's condition `AreFrobenius` asks of elements at the places of a number field; in `CONTRIBUTED.md`, Przemyslaw Chojecki's arithmetic Frobenius
+modules against Definition 2.5. Compiled here on the same day: the 17 Lean modules of jaradfor's local chart (`CONTRIBUTED.md`).
+
 The Lean and its comments were written by AI models (Claude). No number theorist has read them.
 These paragraphs are about the files at the top level of this folder. `Contributed/` holds other people's files, each
 folder with its author, source and licence. Two of those files are also carried with one line changed by us, in `patched-by-us/`, and
@@ -183,7 +187,7 @@ By reading and by measurement, not by proof, except where a page cites a Lean fi
   (`MainClauses.Defs.Shtuka` is not among them; `OPEN-ITEMS.md` item 9). Its last sections read
   OpenAI's "arithmetic tensor curve" series and one shtuka-named object of its Lean, and report two joint compiles
   and a comparison of Witt-vector rings. It also reads the library's square of a cover field, its fibre powers of
-  `Grand.Sht`, and four further shtuka-named declarations, and reports two measurements on the import graph.
+  `Grand.Sht`, and further shtuka-named declarations, and reports two measurements on the import graph.
 - `CANDIDATE.md`: the attempt to put the clauses of Definition 2.5 on one object.
 - `WISHLIST.md`: the properties Scholze's notes ask of shtukas over Spec(Z), each set against the
   nearest statement of this library.

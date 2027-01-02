@@ -148,8 +148,19 @@ the square of the class field. So here too each leg moves
 alone, as under partial Frobenius maps, which bears on the question of upstream issue 277 about their intended
 analogue; it concerns the legs only, with no bundle, no modification and no return isomorphism.
 
-More shtuka-named declarations, outside the table (added 2027-01-01; statements read, no proof read). The first two
-are from the pointers above; the other two from a search of declaration names in an index we built of the library's
+Frobenius elements at the places of a number field (added 2027-01-02; read, not compiled). `FormsAsCovers.Close.AreFrobenius`
+(`GaussianModel/FormsAsCovers/Correspondence/WeilSubgroupLabels.lean`, line 63) is a condition on a choice of one element `Fr v` of
+a label group for each place `v` of prime norm of a number field: `Fr v` sits at flow position `log N(v)` for every such
+`v`, and for all but finitely many it is a Frobenius element at `v` in the sense of `Labels.IsFrob`: a
+Frobenius element at the rational prime below (a power of one, at a general place), with the class of the prime `v` in a quotient of the idele class group
+(`PrimeLabels/Defs.lean`, lines 12 and 29). By `exists_frobenius` (line 72) such a choice exists, over a `World`
+with the library's `Integers.Large`. So these elements
+belong to places of a number field, as the flow of `Grand.Sht` does not. We did not determine whether the convention is
+the arithmetic or the geometric Frobenius. Each is an element of a group, used for equidistribution: there is no bundle
+and no isomorphism away from a divisor, and the finite set of exceptions is not a set of legs.
+
+More shtuka-named declarations, outside the table (added 2027-01-01; statements read, and no proof
+except where an entry says so). The first two are from the pointers above; the other two from a search of declaration names in an index we built of the library's
 files.
 
 - `FormsAsCovers.Cover.Shtukas` (`GaussianModel/FormsAsCovers/Cover/Main.lean`, lines 21 to 48): a package of data and
@@ -164,15 +175,25 @@ files.
 - `ShtukaTheory.Shtuka.IsShtuka` (`Motives/AbelianVarieties/Shtukas/Shtuka/Defs.lean`, line 109): a condition on a
   family `Z` of lattices indexed by tuples of positive scales, with fields `low`, `scale`, `lattice` and `frob`; `frob`
   bounds conjugation by a power `j` of the Frobenius at a good place between the members at scales `s` and
-  `char ^ j * s`. By its fields it has the shape of the clauses of `ShtukaOf` (third column); we did not establish how
-  the two are related in the proofs.
+  `char ^ j * s`. It is linked to `ShtukaOf` (third column) in the library's own proof (added 2027-01-02; by
+  reading): `theoremD` (`Motives/AbelianVarieties/Shtukas/Shtuka/RepresentationHasShtuka.lean`, line 51) takes the
+  family `T.shtuka W` and fills four of the seven clauses of `ShtukaOf`, `low`, `scale`, `value` and `frobenius`, from
+  the fields `low`, `scale`, `lattice` and `frob`, which it gets through `ZFacts`, a structure that extends `IsShtuka`
+  (`Shtuka/Defs.lean`, line 118); the other three come from further lemmas. `IsShtuka` lets the representation vary with the
+  index, and its `frob` is for every depth whose ratio to the scale is `Negligible` in the library's sense, which allows a depth equal to
+  the scale; `ShtukaOf` takes just that one. Like `ShtukaOf` it has no legs and no base, and its Frobenius is conjugation by a Galois element,
+  linear over the coefficient ring, not an isomorphism of a bundle with its Frobenius pullback.
 - `FormsAsCovers.Summit.Robustness.Polytopes.IsShtukas`
   (`GaussianModel/FormsAsCovers/MainTheorem/Robustness/Polytopes/Main.lean`, line 14): a condition on a `Model` and a
   family of chains `c`, with fields `vol`, `weak`, `units`, `areLegs`, `generic` and `le_height`.
 
 The same name search also lists a class `HeightedPlaceSystem.HasShtukas` (same file as `IsShtuka`, line 173) and two
 abbreviations with the word in their names (`RankOneShtuka` in `FormsAsCovers/Cover/ClassField/IdeleClassAction.lean`,
-and one in `FormsAsCovers/MainTheorem/Robustness/SideComparison/ThetaUnits/VaryingLabel.lean`); we did not read them.
+and `onShtukas` in `FormsAsCovers/MainTheorem/Robustness/SideComparison/ThetaUnits/VaryingLabel.lean`). Read since (2027-01-02),
+definitions only: `HasShtukas` is a class on a `HeightedPlaceSystem` with fields `facts`, `zFacts` and `changes`, and an
+instance `hasShtukas` (`Shtuka/Main.lean`, line 17) gives it to every system with `HasScaling`, under the library's
+classes for its theory. `RankOneShtuka` is `Grand.Sht` at `base n`, and `onShtukas` is the map that the group action `Sht.act`
+induces on `Op (Sht (matrices L) n)`, so neither defines a new kind of shtuka.
 With `Grand.Shtukas` (`CANDIDATE.md`) and `MainClauses.Defs.Shtuka`, the objects of the table are therefore not a
 complete list of the library's shtuka-named declarations.
 
@@ -205,8 +226,8 @@ By reading only, and read selectively: Jarad Forristal's series "Absolute Shtuka
 "Gestalten" lectures, not from the note used on this page. Its Volume I, Theorem 20.1, proposes a space,
 and Section 16.4 of that volume asserts a Frobenius acting on one coordinate only. The series' own
 scope note says that no end-to-end Lean verification of the volumes is claimed. Of its Lean, we
-compiled only files deposited with Volume III, earlier and not for this page; the record of that
-compile is local and is not published in this folder. Nothing on this page
+compiled the local chart (`CONTRIBUTED.md`) and, earlier and not for this page, files deposited with Volume III; the record of
+that earlier compile is local and is not published in this folder. Nothing on this page
 compares its objects with this library's. The repository now has a table of its own that adapts the one above, with
 credit, and adds a column for a local chart at each prime; `CONTRIBUTED.md` has an entry on it (added 2027-01-01).
 

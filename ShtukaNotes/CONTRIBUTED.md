@@ -48,12 +48,14 @@ Command shape for the files that use the library: at the repository root, inside
 folder holding the file's own imports on `LEAN_PATH`. asystemoffields' modules were compiled with their repository's
 options, `-DautoImplicit=false --tstack=400000`, and no raised limit.
 Before compiling any archive we read its Lean files for commands that run code; programs marked `unsafe` that perform
-IO were left out and never run, and no script from any archive was run.
+IO were left out and never run, and no script from any archive was run. One linked repository's own script was run, after
+reading it: jaradfor's `tate-chart/check.py` (section below).
 
 Who ran what. A "reviewer run" is a separate automated run on the same machine. Compiled in a
 reviewer run and then again by us, with the same result: the native tests of the three follow-up archives (`Bridge238`,
 `Dichotomy238`, `ProjectNative238`, `OtherSide277`, `SLCheck`, `SLNative`, `AreaSquare`), asystemoffields' 18 modules,
-and every other file named on this page that uses the library except `PositivityOne.lean`, the two that follow, the files of the
+and every other file named on this page that uses the library except `PositivityOne.lean`, `BaseNonzero.lean` and
+`ZeroExampleBridge.lean` (next sentence), the files of the
 GLN-ATC-Bridges section, the files named in the liuboyangaa section (read, not compiled), the test with `headline_image` (one run, by us), the files of the skippyssk and RygtmproAI sections and the files of the issue 235 section, whose checks are stated in those sections; manuel-84's seven modules
 were also compiled by us. Compiled by us only: `BaseNonzero.lean`, `PositivityOne.lean`, and `ZeroExampleBridge.lean` as a file (its theorem
 was also compiled inside a check file of ours). Compiled in one reviewer run only, not rerun by us: the
@@ -222,14 +224,17 @@ Source: https://github.com/jaradfor/absolute-shtukas at commit `9c85d015a46ff924
 21:52 UTC; the repository was created on 2026-12-26). Nothing carried. Licence: there is no licence file in the
 repository; the PDF of Volume I states text CC BY 4.0 and code MIT. Seven preprints; the author discloses AI use and says
 they await independent review. Read selectively (the repository's pages, its `tate-chart/` statements, parts of Volumes I,
-II and V); none of the repository's Lean was compiled by us.
+II and V). Of the repository's Lean, the chart below was compiled by us (2027-01-02), and nothing else at this commit.
 
 - Their claim: a space attached to each scheme over ℤ, with a real flow whose return at time `log p` is Frobenius, and
   bundles with a bounded meromorphic comparison along the flow (Volume I, Theorem 20.1); and, over a characteristic-`p`
   perfectoid base, a comparison with the one-leg shtukas of Scholze and Weinstein (Volume II, Section 16). The
   repository says that no end-to-end Lean verification of the volumes is claimed.
-- Read, not compiled: the statement of its Lean theorem `cp_table` (`tate-chart/ChartTest.lean`; Lean 4.36.0 and its own
-  Mathlib revision). For each prime `p`, over the ring of integers of `ℂ_p`, it says that the `i`-th Frobenius translate
+- Compiled here, unmodified (2027-01-02): all 17 modules of `tate-chart/`, with Lean 4.36.0 and the repository's own Mathlib
+  revision, by the repository's script `check.py`, which builds them, runs its axiom audit and replays each with
+  `leanchecker`; its Lean files were first searched for commands that run code; `cp_table` uses only `propext`, `Classical.choice` and
+  `Quot.sound`. Our comment: https://github.com/constantterm/gln/issues/291#issuecomment-8294865691 .
+- What the theorem `cp_table` (`tate-chart/ChartTest.lean`) states, by reading. For each prime `p`, over the ring of integers of `ℂ_p`, it says that the `i`-th Frobenius translate
   of a cyclotomic element generates the kernel of Fontaine's map composed with `i` inverse Frobenius maps, and that the
   rank-one comparison it defines is invertible on an open exactly when the open misses that locus. It is local at `p`; its
   README leaves the global construction over Spec ℤ outside the theorem.
@@ -517,9 +522,16 @@ entry says a text does is that text's own account.
   shtukas" (https://www.ulam.ai/archive/arithmetic-shtukas-unified.pdf ); and Przemyslaw Chojecki, "Arithmetic shtukas
   with moving legs and arithmetic descent" (https://www.ulam.ai/archive/arithmetic_shtukas.pdf ). The archive page
   licenses them for non-commercial research use only, so we link them and quote nothing. The first reads a structure out of the
-  earlier Alpöge release, not this library; the second and third propose and compare definitions; the fourth defines
-  shtukas whose legs move with a flow. They bear on the question of `COMPARISON.md`, what a shtuka over Spec(Z) should
-  be; we have not compared their definitions with this library's objects.
+  earlier Alpöge release, not this library; the second and third propose and compare definitions; the fourth has two definitions, shtukas
+  whose legs move with a flow (its Definition 2.3) and arithmetic Frobenius modules (its Definition 5.2). They bear on the
+  question of `COMPARISON.md`, what a shtuka over Spec(Z) should be. We read Definition 5.2 against Definition 2.5 of
+  Scholze's notes (2027-01-02; read, nothing compiled, its theorems not checked). In our words: one free module over one
+  ring of series with real exponents and, for every prime `p`, an isomorphism with its pullback under a lift of the
+  `p`-Frobenius once `p` is inverted, all commuting. The module stands in the place of
+  the bundle. There are no legs, no base and no datum at the real place; for some objects of rank one a later
+  section adds a metric coordinate there. By the paper's own account, what such modules can
+  describe is limited to the abelian case. We found no object of this library that is an instance. We have not compared the other
+  definitions with this library's objects.
 - Martin Raum, "Langlands reciprocity and related conjectures in the Lean repository constantterm/gln"
   (https://hexagonmath.org/2612.12112 , version 1). An interpretation of the 29 statements of `Challenge.lean`, by its own
   record primarily AI-generated, with "no parts" under human understanding. It treats the lattice statement (`ShtukaOf`, third column of `COMPARISON.md`) and says
