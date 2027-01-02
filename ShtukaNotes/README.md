@@ -49,8 +49,8 @@ Added later still on 2027-01-01, after replies on upstream issues 277, 289 and 2
 Added after that on 2027-01-01, in `Contributed/ours-on-top/`: `OnePrime.lean` and `LocalCompare.lean` (joint tests
 with OpenAI's Lean; `COMPARISON.md`), and `Galois277.lean`: for Galois base fields with any number of infinite places,
 in every rank, `legGen L n X ↔ NormOneFixed L n X` (`legGen_iff_normOneFixed_galois`), compiled here following
-itzikgolo's written proof step by step; we found no error in it, and the non-Galois case is open. `LegsToOne.lean`
-below is the one-place case.
+itzikgolo's written proof step by step; we found no error in it. `LegsToOne.lean` below is the one-place case, and
+skippyssk's proof (added 2027-01-02, below) covers every number field.
 
 Added last on 2027-01-01: `SqTwoFactor.lean` at the top level (the library's square of a cover field is a `TwoFactor`
 in the sense of upstream issue 290, over that cover field; with no hypothesis for cover fields that have the
@@ -69,6 +69,17 @@ Added in a further batch on 2027-01-01, after a comment by jaradfor on upstream 
 reductions. `CONTRIBUTED.md` states what they prove and whose argument it is, `Contributed/ours-on-top/README.md` how
 they were compiled, and item 17 of `OPEN-ITEMS.md` what is left open. The same batch records that manuel-84 has
 put the seven carried modules under Apache-2.0.
+
+Added on 2027-01-02 (UTC), after a comment by skippyssk on upstream issue 277: `Contributed/skippyssk-GLN-277/`, two Lean
+files, unmodified, which prove `legGen L n X ↔ NormOneFixed L n X` for every number field in every rank, so item 15 of
+`OPEN-ITEMS.md` is answered. At the top level, `PositivityOne.lean`, on the positivity clause of the shtuka headline
+(three axiom reports, the three axioms above; compiled here with `-DautoImplicit=false`; it imports
+`Motives.AbelianVarieties.MainTheorems`, which the build line above does not cover: add that module to it). Three files of other people that these pages had as untested or not
+compiled, or did not have, were compiled here: itzikgolo's library test with its `headline_image` theorem,
+Anuja-Khatri's `FrameAuditHeadline.lean` and RygtmproAI's `Reconstruction.lean` (`CONTRIBUTED.md`, which also has new
+entries for work that is linked and not carried). In `COMPARISON.md` and `WISHLIST.md` several verdicts changed: where
+something of another kind stands in for a leg, a bundle, a Frobenius or a local system, the verdict is now "analogue";
+the legs of the local objects and the local moduli spaces are rated "partly".
 
 The Lean and its comments were written by AI models (Claude). No number theorist has read them.
 These paragraphs are about the files at the top level of this folder. `Contributed/` holds other people's files, each
@@ -113,12 +124,13 @@ All nine files assume `[World L] [Arith L] [HasField n]`, and all but `LegsBase.
 | `FrobeniusAgreementRigid.lean` | In the encoding of `FlowBundles.lean`. A leg bundle `E` with `(E.twist ξ).Z = E.Z` for one `ξ ≠ 0` is fixed (`isFixed_of_twist_eq`). If for one `ξ ≠ 0` the defect `E.defect V ξ` is zero for every divisor `V` outside a finite set, `E` is fixed (`isFixed_of_defect_zero_off_finset`; `not_exists_exact_off_finset` is the same as a non-existence statement). For `c : Nat.Primes → ℝ` with every `c p ≥ 0` and `c` not summable: if for one `ξ ≠ 0` the defect at `c p • div p` is zero for all but finitely many primes `p`, `E` is fixed (`isFixed_of_defect_zero_cofinite`). Posted as upstream issue 289. |
 | `LegsAgreeOnConstants.lean` | A member of the library's `intClosure L` that `frob L u` fixes for every `u` is neutral (`neutral_of_frob_fixed`). An `X` of the leg object with `legFrob L n u X = X` for every `u` is the image of a constant (`fixed_is_constant`). `legFst L n X = legSnd L n X` iff `X` is the image of a constant (`agree_iff_constant`). This decides what `LegsProduct.lean` left open about where the two legs agree. Posted in a comment on upstream issue 277. |
 | `LegsRankOne.lean` | Every `g ∈ linearGL n` with `log \|det g\| = 0` fixes every element of `legGen L n` (`act_eq_of_legGen`). `NormOneFixed L n X`, ours: `X` is a leg function and every such `g` fixes it; `legGen L n X` implies it (`normOneFixed_of_legGen`). If `frank n = 1`, `legGen L n ≠ legFunctions (matrices L) n` (`legGen_ne_legFunctions`): the element that is `-1` at the real place and `1` at the finite places has `\|det\| = 1` and is not the identity, so the library's `Trivial.eq_one` gives something it moves, and for `frank n = 1` everything is a leg function (`RankOne.lean`). Posted in a comment on upstream issue 277. |
-| `LegsToOne.lean` | The library's `toOne` carries an `X` with `NormOneFixed L n X` into `radial L n`, with no hypothesis on the places (`radial_toOne`). If `Fld n` has a single infinite place (`[Subsingleton (NumberField.InfinitePlace (Fld n))]`): `legGen L n X ↔ NormOneFixed L n X`, in every rank (`legGen_iff_normOneFixed`); the hypothesis is used through the library's `radial_le`. Not decided: the same when `Fld n` has more than one infinite place. Posted in a comment on upstream issue 277. |
+| `LegsToOne.lean` | The library's `toOne` carries an `X` with `NormOneFixed L n X` into `radial L n`, with no hypothesis on the places (`radial_toOne`). If `Fld n` has a single infinite place (`[Subsingleton (NumberField.InfinitePlace (Fld n))]`): `legGen L n X ↔ NormOneFixed L n X`, in every rank (`legGen_iff_normOneFixed`); the hypothesis is used through the library's `radial_le`. The file does not treat more than one infinite place; `Contributed/skippyssk-GLN-277/NonGalois277.lean` proves the same for every number field. Posted in a comment on upstream issue 277. |
 | `LegsBase.lean` | The case `base n` of the previous row by a second route (`radial_of_fixed`, then `radial_le`): if `Fld n` has a single infinite place, `legGen L (base n) X ↔ NormOneFixed L (base n) X` for `X` in the rank-one shtuka (`legGen_iff_normOneFixed` in the namespace `LegsBase`). Not posted upstream. |
 
 ## The lattice statement at zero height
 
-Except for `SiteLawSaturated.lean`, which concerns the ambient sheaf lattice, these files are about a
+Except for `SiteLawSaturated.lean`, which concerns the ambient sheaf lattice, and `PositivityOne.lean`, which concerns the
+positivity clause, these files are about a
 `HeightedPlaceSystem W`. `ZeroHeightCurve.lean` shows that `W.ht` is not identically zero when
 `RepresentationHasShtuka W` holds (under `[StateTheory] [ElementFunctorNoiseTheory]`), or when `W` has `HasScaling`
 (there neither class is a hypothesis). None of them decides whether a `W`
@@ -134,6 +146,7 @@ it cannot for sites over a `Base`, and it can in general (item 1 of `OPEN-ITEMS.
 | `ZeroHeightCurve.lean` | `exists_ht_ne_zero_of_theoremD`: under `[StateTheory] [ElementFunctorNoiseTheory]`, every `HeightedPlaceSystem` `W` with `RepresentationHasShtuka W` has an element of nonzero height (`not_theoremD_of_ht_zero`: a `W` whose height is zero everywhere does not satisfy `RepresentationHasShtuka W`). There is no hypothesis on a representation: the file constructs what it needs for the library's Tate representation of y² = x³ − x at ℓ = 3 (`exists_cm_data`), namely the base Frobenius at 7, a Frobenius at the place of norm 5, the point count there (`card_point_cmModel`, by `decide` over `ZMod 5`) and complex multiplication (x, y) ↦ (−x, ιy) (`cmFun_add`, `exists_cm_matrix`). Corollaries: `exists_ht_ne_zero_of_hasShtukas` (`[StateTheory] [ElementFunctorNoiseTheory] [HeightAverageLaws]`, `[W.HasShtukas]`); `exists_ht_ne_zero_of_hasScaling` (`[W.HasScaling]` only, the theory classes being instances of the library); `exists_in_ht_ne_zero` (for every `B : AbelianMotives.Base`, some sites `S` and some `W` with `Nonempty (W.In S)` and an element of nonzero height). Intermediate statements kept in the file, each with hypotheses on a representation that the later ones discharge: `exists_ht_ne_zero_of_galois`, `exists_ht_ne_zero_of_cm_rat`, `exists_ht_ne_zero_of_cm_min`, `exists_ht_ne_zero_of_isTateRep`, `exists_ht_ne_zero_of_cmCurve`. The relations used are those listed in the second reply to upstream issue 238. A later comment by the same person attaches an archive, compiled here (`OPEN-ITEMS.md` item 1(b), `CONTRIBUTED.md`); this file does not use it. The file repeats `DerivedFlagsClosed.lean` so that it stands alone. Nothing here treats a `W` with `In` alone. |
 | `ZeroHeightRound3.lean` | About `Theta.Mx.Avg.core A V u U` with nonnegative, pairwise disjoint divisors `V a`. Put `phi Y := u * rk Y - ∑ a ∈ A, (rk Y - rk (U a ⊓ Y)) * ddeg (V a)`. `phi` is supermodular. If the marks `U a` and the core are neutral, the core maximises `phi` over all neutral `Y` (`core_maximizes`). For neutral marks, if some sheaf `G ≤ marked A V U` has `phi Y < u * rk (sat G) - height G` for every neutral `Y`, the core is not neutral (`not_neutral_core_of_gain`); for marks `I.sub a` with `I : W.In S` this gives `∃ Ω' X, W.ht X ≠ 0` (`exists_ht_ne_zero_of_gain`). For neutral marks, a sheaf `G ≤ marked A V U` whose saturation is independent of every mark has `u * rk (sat G) - height G ≤ max 0 (u - ∑ a ∈ A, (1 - rk (U a)) * ddeg (V a))` (`no_gain_of_indep'`); `no_gain_off_sites` is the case of a saturation supported off the sites of an embedding. An element of the image of `sub` supported off the sites is `⊥` or `⊤`. The core is fixed by every automorphism fixing the marks. Forms of the three criteria that name the pair or flag carrying the nonzero height. A comment in the file says the library's kernel and code objects are supported off the sites; that is by reading and is not proved there. |
 | `SiteLawSaturated.lean` | About the library's sheaf lattice, under `[World L] [Core L]` and a finite index type. A sheaf `F` with `sheaf (sat F) = F` has `height F = ht (sat F)` (`height_eq_ht_sat`). For such `F` and every divisor `V ≥ 0`: `height (F ⊓ (ideal V).pow ι) = height F + rk (sat F) * ddeg V` (`height_inf_ideal_of_saturated`), by the library's `height_inf_ideal`. `sheaf (sat F) = F` holds iff `F = sheaf X` for some `X` with `Bdl X` (`saturated_iff`). Written for the site law asked about in the Yamaguchi entry of `CONTRIBUTED.md`; it does not instantiate that entry's `Geometry`. Posted in a comment on upstream issue 238. |
+| `PositivityOne.lean` | About the last clause of the shtuka headline, `∀ m : Positive.Motive, m.IsPositive W`. For every motive `m` and every `W` with `HasScaling`, the constant vector `x = 1` with `q = N`, where `m.tr 1 = N`, satisfies `Motive.Fixed` at every spot above a prime outside `m.V.S` whose Frobenius lies in `m.V.G` (`Motive.fixed_one_of_scaling`); the field `vec` is the library's `Shtuka.Z_one` carried to the fibres (`Motive.vec_one`). It does not say which other vectors satisfy `vec`. The text of the headline does not list `HasScaling`; the `W` of its proof has it (read). |
 
 ## An attempt to put Definition 2.5 on one object
 
@@ -177,7 +190,7 @@ By reading and by measurement, not by proof, except where a page cites a Lean fi
 - `OPENAI-COMPARISON.md`: the synthetic product in an earlier OpenAI Lean release (commit `0364b3e06d1c`) beside
   `Grand.Sht`, by reading only. The later "arithmetic tensor curve" release is read in `COMPARISON.md`.
 - `OPEN-ITEMS.md`: the questions these notes have asked and where each stands.
-- `CONTRIBUTED.md`: results other people posted on upstream issues 238, 277, 289 and 290, what was compiled here, and which of
+- `CONTRIBUTED.md`: results other people posted on upstream issues 235, 238, 277, 289 and 290, what was compiled here, and which of
   their files are carried under `Contributed/`. It records that the question `OneSidedGeneric.lean` leaves undecided
   (a family on the first copy alone of `spec₀`) is answered yes by one of those files. The docstrings of
   `OneSidedGeneric.lean` still say "Not decided here": that file is unchanged since the version of 2026-12-31, and

@@ -1,0 +1,18 @@
+GLN issue 277 — leg generation over arbitrary number fields
+
+NonGalois277.lean adapts proofs from the anonymous GLN repository at
+https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/FormsAsCovers/Cover/ClassField
+including Refinement, LucasCongruence, CodeFiniteCover, RankOneShtukas,
+Square and Abelian. The adaptations change the embedding, local comparison,
+finite-cover return test and descent. The repository license is included.
+
+The four unchanged ShtukaNotes files are by Will McGinnis, from
+https://github.com/willmcginnis/gln/tree/86bc6077a1dda6be37fc473d8fbedb7352ccbbcd/ShtukaNotes
+The last descent adapts LegsToOne.lean. The marker and square arguments
+build on the Galois proof by itzikgolo and its implementation by Will
+McGinnis. Those contributions are described in the following comments.
+https://github.com/constantterm/gln/issues/277#issuecomment-8281037483
+https://github.com/constantterm/gln/issues/277#issuecomment-8287070163
+
+The proof and checker were developed with OpenAI Codex. No endorsement by
+the library or notes authors is implied.

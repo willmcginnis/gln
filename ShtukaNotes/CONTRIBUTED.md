@@ -1,8 +1,8 @@
 # Contributed results
 
 Results that other people posted on upstream issues 238, 277, 289 and 290, all opened from these notes, with what was
-checked here. The last entry is about issue 235, which was not opened from these notes. One entry (liuboyangaa) is a
-repository that was not posted on an upstream issue. Nothing on this page is ours unless it
+checked here. One entry is about issue 235, which was not opened from these notes. Some entries are repositories, papers
+or pages that were not posted on an upstream issue. Nothing on this page is ours unless it
 says so.
 
 Upstream threads opened from these notes, all on https://github.com/constantterm/gln : issue 238 (zero height under
@@ -14,7 +14,7 @@ ours and are described in `README.md`, not on this page. Issue 290 (opened 2027-
 https://github.com/constantterm/gln/issues/290 ) asks what an object with two independent factors and a partial
 Frobenius on each should satisfy (item 16 of `OPEN-ITEMS.md`). A comment of ours on issue 291, which we did not open
 (2027-01-01 12:18 UTC, https://github.com/constantterm/gln/issues/291#issuecomment-8280821038 ), points to
-`COMPARISON.md`, to issues 288 to 290 and to the frame results of the last entry below. Four further comments of ours
+`COMPARISON.md`, to issues 288 to 290 and to the frame results of the issue 235 entry below. Four further comments of ours
 (all 2027-01-01 16:36 UTC) answer replies on those threads: on issues 277, 289 and 290 (links in the GLN-ATC-Bridges
 section below) and on issue 291 (https://github.com/constantterm/gln/issues/291#issuecomment-8285733236 , answering
 https://github.com/constantterm/gln/issues/291#issuecomment-8281083075 : the `ShtukasOverIntegers` row of
@@ -31,7 +31,8 @@ Two later comments of ours: on issue 288 (2027-01-01 17:58 UTC,
 https://github.com/constantterm/gln/issues/288#issuecomment-8287336902 : the two public statements by the author of the
 lecture notes, and where issues 277, 289 and 290 stand), and on upstream pull request 300, which we did not open
 (2027-01-01 18:03 UTC, https://github.com/constantterm/gln/pull/300#issuecomment-8287429709 : a pointer to
-`COMPARISON.md` for the open board item T9 of the project in the RygtmproAI entry below).
+`COMPARISON.md` for the open board item T9 of the project in the RygtmproAI entry below). A later comment on issue 277
+(2027-01-02 00:55 UTC, https://github.com/constantterm/gln/issues/277#issuecomment-8295163963 ) answers skippyssk.
 
 Each statement is marked:
 
@@ -52,13 +53,13 @@ IO were left out and never run, and no script from any archive was run.
 Who ran what. A "reviewer run" is a separate automated run on the same machine. Compiled in a
 reviewer run and then again by us, with the same result: the native tests of the three follow-up archives (`Bridge238`,
 `Dichotomy238`, `ProjectNative238`, `OtherSide277`, `SLCheck`, `SLNative`, `AreaSquare`), asystemoffields' 18 modules,
-and every other file named on this page that uses the library except the two that follow, the files of the
-GLN-ATC-Bridges section, the file named in the liuboyangaa section (read, not compiled) and the files of the last section (issue 235), whose checks are stated in those sections; manuel-84's seven modules
-were also compiled by us. Compiled by us only: `BaseNonzero.lean`, and `ZeroExampleBridge.lean` as a file (its theorem
+and every other file named on this page that uses the library except `PositivityOne.lean`, the two that follow, the files of the
+GLN-ATC-Bridges section, the files named in the liuboyangaa section (read, not compiled), the test with `headline_image` (one run, by us), the files of the skippyssk and RygtmproAI sections and the files of the issue 235 section, whose checks are stated in those sections; manuel-84's seven modules
+were also compiled by us. Compiled by us only: `BaseNonzero.lean`, `PositivityOne.lean`, and `ZeroExampleBridge.lean` as a file (its theorem
 was also compiled inside a check file of ours). Compiled in one reviewer run only, not rerun by us: the
 grouped modules of itzikgolo's four archives (23, 11, 15 and 6 modules) and the second target of asystemoffields'
 repository. An "automated run" below is likewise a separate run on the same machine, not by us: `TwoFlows.lean` was
-compiled in two automated runs and once more when this version was assembled, and Yamaguchi's file (the section before the last) in
+compiled in two automated runs and once more when this version was assembled, and Yamaguchi's file (section below) in
 one automated run only. itzikgolo's 13 GLN-ATC-Bridges modules were compiled in one automated run only; `ThetaReturn.lean`,
 `MarkedLegs.lean`, `GapConj.lean`, `OnePrime.lean`, `Galois277.lean` and `LocalCompare.lean` of `ours-on-top/` in one
 automated run and once more by us. Of `ours-on-top/`, `ZeroHeightReductions.lean` was
@@ -79,9 +80,13 @@ Source: https://github.com/constantterm/gln/issues/238#issuecomment-8253072037 .
 
 - Compiled here (reviewer run): its 23 Lean modules compile on their own, standard axioms. Its headline `positive_of_D` says that
   `RepresentationHasShtuka W` gives an element of finite positive height on a finite nonempty domain.
-- Compiled here: its test against the library, assembled by hand without its `headline_image` theorem and that
-  theorem's import (not tested), stops as written at an instance-search limit and compiles with
-  `set_option synthInstance.maxHeartbeats 400000` added; standard axioms. See `OPEN-ITEMS.md` item 1(b).
+- Compiled here: its test against the library, assembled by hand. Without its `headline_image` theorem and that
+  theorem's import it stops as written at an instance-search limit and compiles with
+  `set_option synthInstance.maxHeartbeats 400000` added; standard axioms. With both, compiled here on 2027-01-02
+  (01:08 UTC): it stops at the same limit without an option and compiles with
+  `-DsynthInstance.maxHeartbeats=400000`; no error, 109 axiom reports, standard axioms, `Height238.headline_image`
+  included. For that run the library modules it imports were built as described in the issue 235 section below. See
+  `OPEN-ITEMS.md` item 1(b).
 
 ### GLN-238-Spectrum (issue 238, 2026-12-31 13:39 UTC)
 
@@ -307,7 +312,7 @@ https://github.com/constantterm/gln/issues/277#issuecomment-8285731087 (all 2027
   `[World L] [Arith L] [HasField n] [NeZero n]` and `[Finite ι]`, with no hypothesis on the number of infinite places
   and no step of the proof left as an assumption. The proof idea is itzikgolo's; we found no error in the written
   proof. Our reply: https://github.com/constantterm/gln/issues/277#issuecomment-8287070163 (2027-01-01 17:44 UTC). The
-  non-Galois case is open, as the comment says.
+  non-Galois case, which the comment leaves open, is skippyssk's (next section).
 - Issue 290, item 3. Compiled here: `PrimeReturn.GLN.answer290_marked` (`Questions.lean`, on `Marked.lean`). Its
   `TwoFactor` has the same ten fields as the one in the issue (by reading; no Lean statement compares them). Ours,
   compiled here: `Contributed/ours-on-top/MarkedLegs.lean` supplies its two hypotheses `m` and `shifted` for `Sht.leg₂`
@@ -316,6 +321,30 @@ https://github.com/constantterm/gln/issues/277#issuecomment-8285731087 (all 2027
   (`HeightOnBothCopies`) is untouched and open.
 - Compiled, not assessed: `Completion.lean` and `Satake.lean`, an analytic comparison that the three comments above do
   not cite. Nothing about them is restated here.
+
+## skippyssk: leg generation over every number field (issue 277, 2027-01-02 00:19 UTC), Apache-2.0 as we read it, confirmation requested
+
+Source: https://github.com/constantterm/gln/issues/277#issuecomment-8294523177 . Folder:
+`Contributed/skippyssk-GLN-277/`. Our reply: https://github.com/constantterm/gln/issues/277#issuecomment-8295163963
+(2027-01-02 00:55 UTC). The author's `NOTICE` says that the proof adapts library proofs, builds on itzikgolo's Galois
+argument and our implementation of it, and was developed with OpenAI Codex. The archive holds the library's Apache-2.0
+licence and no separate statement about the author's own additions. We read it as covering them and asked in our reply to be
+told if that is wrong; no answer yet.
+
+- Compiled here, unmodified: all six Lean files of the archive, with Lean 4.34.1 against the library at 9924a353; no
+  errors; 67 axiom reports, standard axioms. `leanchecker` passes on `NonGalois277` and `Consumer277`. Four of the six
+  files are ours, byte-identical to this folder's at commit 86bc6077; `NonGalois277.lean` and `Consumer277.lean` are the
+  author's and are carried. The author's `verify.py` was not run.
+- Statement, compiled here (`NonGalois277.lean`): `legGen_iff_normOneFixed277`. Under
+  `[World L] [Arith L] [HasField n] [NeZero n] [Finite ι]`, the standing assumptions of `LegsProduct.lean` with a finite index type, for every
+  `X : (Sht (matrices L) n).Sub ι`, `legGen L n X ↔ NormOneFixed L n X`; no Galois hypothesis and no limit on the number
+  of infinite places. `check277_anyField` (`Consumer277.lean`) gives it for a number field `K` and a rank `r > 0`, with
+  `n = r [K : ℚ]`.
+- We compared the statements with the question of `OPEN-ITEMS.md` item 15, which they answer for every number field. We
+  did not read the proof line by line. The one-place case (`LegsToOne.lean`) and the Galois case
+  (`Contributed/ours-on-top/Galois277.lean`) are special cases.
+- Not touched by this: whether the one-leg flows are the intended analogue of partial Frobenius maps, and whether the
+  library has an object whose two factors are independent in the geometric sense.
 
 ## manuel-84: marked prime-return composition (issue 290, 2027-01-01 15:56 UTC). Linked, not carried
 
@@ -336,20 +365,43 @@ carried: the dossier's README says "no grant of a new public license is implied"
   two probabilities are 1/2 and 1/3.
 - Not compiled: the dossier's Lean modules. Its scripts were not run.
 
-## liuboyangaa: arithmetic return comparison (a repository, not posted on an upstream issue; 2027-01-01). Linked, not carried
+## manuel-84: two-axis product and Frobenius return (issue 290, 2027-01-01 18:10 UTC). Linked, not carried
 
-Source: https://github.com/liuboyangaa/arithmetic-return-comparison at commit `c2558122` (2027-01-01 15:35 UTC).
-Nothing carried: the repository declares no licence. Read, not compiled: we read its README, its verification record
-and `Gaussian/Main.lean`.
+Source: https://github.com/constantterm/gln/issues/290#issuecomment-8287577970 , signed "Manuel Persico, Inoke srl", with
+a ZIP attached to the comment
+(https://github.com/user-attachments/files/37085220/Inoke-ATC-Two-Axis-and-Frobenius-Return-2027-01-01.zip ). Nothing
+carried: the author's Apache-2.0 grant names the seven modules of the issue 238 comment and does not cover this dossier.
+We read the comment; we checked none of it and did not compile the dossier's Lean.
+
+- It answers two questions we asked on issue 290 about OpenAI's Lean. Their claim: in its product family the images of two embeddings
+  of axes meet exactly in the image of the common axes, which for two single axes is the counterpart of `meet` and
+  `agree` in our `TwoFactor`; and a return needs a choice of semilinear transport (the clutch) beyond a lattice and the
+  time `log p`, with a rank-one example over the field with five elements. This bears on `AtPrime` in
+  `Contributed/ours-on-top/OnePrime.lean`.
+- The comment says that the height question remains open and that it constructs no comparison map from this library.
+
+## liuboyangaa: arithmetic return comparison (a repository, not posted on an upstream issue; 2027-01-01 and 2027-01-02). Linked, not carried
+
+Source: https://github.com/liuboyangaa/arithmetic-return-comparison at commit `affc2248` (2027-01-02 00:23 UTC; later
+commits not read). Nothing carried: the repository declares no licence. Read, not compiled, and read selectively: its
+README, its verification record and some statements under `Gaussian/`.
 
 - What it is about: Lean that imports this library and compares return groups at a prime between the library's
   Gaussian arithmetic curve and a marked datum with period `log p` that models the curve of OpenAI's "The arithmetic
   tensor curve" (`gaussian_return`, `compare_at_prime`, under the library's `Matches`). Its README says the
   tensor-curve inputs are read from the paper and that "Full geometric equivalence remains open here."
-- Their claim: strict builds with Lean 4.34.1, with 148 of 148 dependency reports for the standalone part and 903 of
-  903 for the modules that import this library, listing only `propext`, `Classical.choice`, `Quot.sound`. Its verification record says a fresh download of the dependencies on a second
+- Their claim: strict builds with Lean 4.34.1, with 148 of 148 dependency reports for the standalone part and 1937 of
+  1937 for the modules that import this library, listing only `propext`, `Classical.choice`, `Quot.sound`. Its verification record says a fresh download of the dependencies on a second
   machine has not been tested.
-- It does not mention `Grand.Sht`, the legs or the `TwoFactor` of issue 290, in the files we read.
+- Read, not compiled: `absolute_arithmetic` (`Gaussian/ArithmeticWitness.lean`) states that some base, absolute in the
+  library's sense, is exact at every prime `p`: at almost every place above `p` its marking sends the returns at time `log p`
+  to Frobenius elements of the primes selected there. It concerns points and Galois markings, with no bundle.
+- Read, not compiled: `separation` (`Gaussian/WorldSeparation.lean`) states that no equivalence compatible with tensor
+  products exists between the library's coherent category over a `World` and any category with certain properties taken from
+  OpenAI's paper. The README says that this concerns the specified auxiliary categories and leaves open what descends to
+  the underlying geometry.
+- Its Lean and Markdown files do not mention `Grand.Sht`, a leg of a shtuka or our `TwoFactor` (word searches for `Sht`,
+  `leg`, `leg₁`, `leg₂`, `TwoFactor`).
 - We asked about a licence there: https://github.com/liuboyangaa/arithmetic-return-comparison/issues/1 (2027-01-01
   17:44 UTC).
 
@@ -387,6 +439,8 @@ not to carry them.
 
 ## itzikgolo and Anuja Khatri (GitHub `Anuja-Khatri`): independence of the chosen frame in the shtuka headline (issue 235, 2026-12-31 and 2027-01-01). Linked, not carried
 
+Cited at the author's wish as: Anuja Khatri, The Consilience (theconsilience.io).
+
 Sources: https://github.com/constantterm/gln/issues/235#issuecomment-8247309209 (itzikgolo, 2026-12-31 07:12 UTC) and
 https://github.com/constantterm/gln/issues/235#issuecomment-8273421909 (Anuja-Khatri, 2027-01-01 04:53 UTC); repository
 https://github.com/Anuja-Khatri/consilience-gln-statement-map at commit `d7a33b66`, folder `frame_independence/`.
@@ -410,20 +464,29 @@ Nothing carried: that repository declares no licence, so we link its files and d
   `Classical.choice`, `Quot.sound`. The last two carry the class hypotheses written in their statements. The file was
   read first for commands that run code; none was found. One library module it imports,
   `Motives.AbelianVarieties.Shtukas.Positivity.Statement`, was not in our main build and was compiled here unmodified.
-- Read, not compiled: `frame_independence/FrameAuditHeadline.lean` (`shtukas_all_frames`, the whole headline with an
-  arbitrary frame family). Its import closure is 5,609 library modules and `FrameAudit.lean` (the repository's
-  BUILD.md says 5,610); we did not compile it. Their claim:
-  it holds with no assumptions left.
+- Compiled here, unmodified (2027-01-02 01:05 UTC): `frame_independence/FrameAuditHeadline.lean`, the whole headline with
+  an arbitrary frame family; no error and no `sorry`; `AbelianMotives.shtukas_all_frames` reports only the three standard
+  axioms. Its import closure is 5,609 library modules and `FrameAudit.lean` (the repository's BUILD.md says 5,610). For
+  this run 1,405 of those modules were built one by one from unmodified sources with `lean -o`: 1,393
+  without the options that the library's lakefile sets for them (`autoImplicit=false`, `maxSynthPendingDepth=3`, linters
+  and others), the last 12 with them, because one of them fails without. We ran no kernel replay of this closure.
 
 ## RygtmproAI: an "understanding" project on a fork (upstream pull requests 299 and 300, 2027-01-01). Linked, not carried
 
-Source: https://github.com/RygtmproAI/gln---continued-w-cc-codex , a fork of the library (Apache-2.0), read at commit
-`74abf16b`; its `understanding/` folder was also proposed upstream as pull requests 299 and 300. Nothing carried.
+Source: https://github.com/RygtmproAI/gln---continued-w-cc-codex , a fork of the library (Apache-2.0), read at commits
+`74abf16b` and `5264ef1e` (2027-01-01 22:07 UTC); its `understanding/` folder was also proposed upstream as pull requests 299 and 300. Nothing carried.
 
 - What it is: plain-language readings of parts of the library written by AI coding sessions, a ledger of claims, a
-  board of open questions, and two Lean files, a short `understanding/lean/Checks.lean` that prints axiom reports and `understanding/lean/TwoLattices.lean` (289 lines, Mathlib only), which by
+  board of open questions, and four Lean files. Two of them are a short `understanding/lean/Checks.lean` that prints axiom reports and `understanding/lean/TwoLattices.lean` (289 lines, Mathlib only), which by
   its own description classifies the Frobenius-stable normalized lattices in a two-dimensional swap example. Their
   claim, not compiled by us: it builds with the three standard axioms.
+- Compiled here, unmodified (2027-01-02 01:06 UTC): `understanding/lean/Reconstruction.lean` at `5264ef1e` (204 lines); no
+  error, 11 axiom reports, standard axioms. It is about the reductions of objects of a `World` along one prime divisor at
+  varying depth. `distinguish`: two objects with equal reductions at depths tending to infinity are equal. `budget`: the
+  heights of two bounded objects bound the distance lost at a positive finite depth. `finite_prefix_iff`: a list of reductions at
+  positive depths tending to infinity comes from exactly one bounded object of height at most `H` iff each finite part of the list comes
+  from some such object. `distinguish` narrows what is left of `OPEN-ITEMS.md` item 17 in that setting; see there. Nothing in
+  the file is about legs.
 - Read, not checked: its page `T13-two-lattices.md` reads the library's shtuka of a representation as living on an
   operator algebra with no stable lattice chosen inside the representation. That concerns `ShtukaOf`, not the leg
   bundles of `Grand.Sht`. Its board item T9, a dictionary against Scholze's notes, was open with no owner at that
@@ -443,3 +506,50 @@ README says AI models wrote all proofs and reports and that no human peer review
   release). Each bridge is checked in its own environment, by the README's account.
 - Bearing here: none on `Grand.Sht` or on any shtuka-named object; the bridges are at the level of that lower bound.
   Listed so that a reader looking for Lean joining this library to an OpenAI release finds it.
+
+## Papers, pages and repositories on the same subject. Linked, not carried
+
+None of these was posted on an upstream thread of ours. Each was read in part unless the entry says otherwise, and none was checked: what an
+entry says a text does is that text's own account.
+
+- ULAM.AI, "Shtukas over Spec Z: definition, calculus and use" (https://www.ulam.ai/archive/shtukas-over-spec-z.pdf );
+  ULAM.AI, "Arithmetic shtukas over Spec Z" (https://www.ulam.ai/archive/arithmetic-shtukas.pdf ); ULAM.AI, "Arithmetic
+  shtukas" (https://www.ulam.ai/archive/arithmetic-shtukas-unified.pdf ); and Przemyslaw Chojecki, "Arithmetic shtukas
+  with moving legs and arithmetic descent" (https://www.ulam.ai/archive/arithmetic_shtukas.pdf ). The archive page
+  licenses them for non-commercial research use only, so we link them and quote nothing. The first reads a structure out of the
+  earlier Alpöge release, not this library; the second and third propose and compare definitions; the fourth defines
+  shtukas whose legs move with a flow. They bear on the question of `COMPARISON.md`, what a shtuka over Spec(Z) should
+  be; we have not compared their definitions with this library's objects.
+- Martin Raum, "Langlands reciprocity and related conjectures in the Lean repository constantterm/gln"
+  (https://hexagonmath.org/2612.12112 , version 1). An interpretation of the 29 statements of `Challenge.lean`, by its own
+  record primarily AI-generated, with "no parts" under human understanding. It treats the lattice statement (`ShtukaOf`, third column of `COMPARISON.md`) and says
+  that the scaling formula gives no identification with function-field shtukas: legs, a bundle, modifications and a
+  Frobenius isomorphism would still have to be extracted.
+- Mass Research, "Cusp Forms Are Covers, Points Are Zeros, and Shtukas Over Z"
+  (https://massr.net/maths/cusp-forms-shtukas/ , revised 2026-12-31). An exposition of three groups of theorems of this
+  library. It describes two of the objects of `COMPARISON.md`, the step function whose jumps are legs
+  (`ShtukaCondition`) and the lattice family (`ShtukaOf`).
+- latticedefect, unified-field-lean (https://github.com/latticedefect/unified-field-lean , Apache-2.0; read at commit
+  `63a947c4ee01`, page `docs/record/the-step.md` and the definitions it names). Lean with definitions of its own called shtukas,
+  for example `RH.AbsoluteShtuka.AbsShtuka`: two subgroups that meet in finite index, with equal indices that are powers of one prime, and an equation between
+  counts and Frobenius traces. Its leg is a prime number and its Frobenius an equation on eigenvalues, not a map on a
+  bundle. We have not compared it with this library's objects.
+- The Tau Ceti contributors, the folder `TauCeti/AlgebraicGeometry/Shtuka` of Tau Ceti
+  (https://github.com/TauCetiProject/TauCeti/tree/390dc8c59edece4d42cf9ae8e2f84dad640013c3/TauCeti/AlgebraicGeometry/Shtuka ,
+  Apache-2.0). Lean definitions of global shtukas for GL_n over a curve over a finite field, with legs as points of the
+  curve, chains of modifications away from their graphs, a Frobenius on the base only, and partial Frobenius maps. This
+  is the function-field setting of Definition 2.5, the definition these notes compare with; it says nothing about
+  Spec(Z) or this library.
+- Xavier Callens (GitHub `xaviercallens`), the folder `dualscale/gln-audit/` of
+  https://github.com/xaviercallens/SocrateAI-Scientific-Agora-RamanujanNeuroSymbolic at commit `b311c69c`, announced in
+  issue 103 of https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering . About the positivity clause of this
+  library's shtuka headline. Read, not compiled: on an extract of `Challenge.lean`, the 2-adic cyclotomic character is a
+  `Positive.Motive` (`cyclotomicMotive`), and `x = √-7`, `q = -7` meet every field of `Motive.Fixed` except `vec` while
+  `0 ≤ q` fails (`neg_seven_fixedExceptVec`); so for this motive the clause needs `vec`. Left open there: whether a
+  nonzero `x` satisfies `vec`. Ours, compiled here (`PositivityOne.lean`): `x = 1` does, for every motive and every `W`
+  with `HasScaling`, and with `q = tr 1` it meets all of `Motive.Fixed` at each spot above a prime outside the motive's
+  exceptional set whose Frobenius lies in its subgroup. No bearing on `Grand.Sht`. Its `LICENSE.md` puts the Lean proofs under CC BY-SA 4.0 in
+  one place and under MIT in another.
+- Jihao Liu, "Global Langlands reciprocity and functoriality over function fields"
+  (https://jihaoliu.org/abs/2612.0205/ ). Title and link only; not read. By its title it is about function fields, not
+  number fields.

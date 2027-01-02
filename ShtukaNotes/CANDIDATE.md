@@ -3,7 +3,7 @@
 Definition 2.5 of Scholze's notes [Shtukas over Spec(Z): Ein Jugendtraum](https://people.mpim-bonn.mpg.de/scholze/Jugendtraum.pdf)
 has three clauses: (i) legs, (ii) a vector bundle, (iii) an isomorphism between the bundle and its
 Frobenius pullback away from the graphs of the legs. `COMPARISON.md` records that each shtuka-named
-object in its table has part of this. Ten Lean files in this folder ask whether the parts can be
+object in its table has part of this, or an analogue of a part. Ten Lean files in this folder ask whether the parts can be
 put on one object. They cannot, as far as these files get.
 
 Everything defined in the ten files is this folder's own definition, written on top of the library.
@@ -231,8 +231,8 @@ are `Sht.leg₁` and `Sht.leg₂` as embeddings of it into `Grand.Sht`, and `Leg
   functions fixed by every `g ∈ linearGL n` with `log |det g| = 0`, in every rank (`LegsToOne.lean`,
   `legGen_iff_normOneFixed`). (Added 2027-01-01.) The same holds for Galois base fields with any number of infinite
   places (`Contributed/ours-on-top/Galois277.lean`, `legGen_iff_normOneFixed_galois`, compiled here following
-  itzikgolo's written proof; see `CONTRIBUTED.md`); for a non-Galois field with more than one infinite place it is not
-  decided.
+  itzikgolo's written proof), and for every number field, Galois or not, by skippyssk's `legGen_iff_normOneFixed277`
+  (`Contributed/skippyssk-GLN-277/NonGalois277.lean`, compiled here; see `CONTRIBUTED.md`).
 - `LegsProductShtukaData` collects these clauses in one structure, and `grandLegsProduct` fills it. Its
   field `ret`, "the Frobenius at `p` is the time action at `log p`", holds there by definition: `Fr p` is
   defined as `legFrob (log p)`.

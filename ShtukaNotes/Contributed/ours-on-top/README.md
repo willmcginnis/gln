@@ -3,8 +3,8 @@
 Fourteen files. Twelve are short files of ours: eight import contributed modules unchanged; `GapConj.lean` and
 `ZeroHeightReductions.lean` import only the library; `OnePrime.lean` and `LocalCompare.lean` import the library and a Lean development that is not this library and
 is not carried here (`OnePrime.lean` also imports `ShtukaNotes/FlowBundles.lean`). The other two, `WittCompare.lean` and
-`WittRound2.lean` (added 2027-01-01), were written by GPT-6 Astra (OpenAI, through the Codex CLI) at our request and
-compiled again by us; they are described after the list.
+`WittRound2.lean` (added 2027-01-01), were written by GPT-6 Astra (OpenAI, through
+the Codex CLI) at our request and compiled again by us; they are described after the list.
 
 - `BaseNonzero.lean`: `ours_in_base_ne_zero`. For every `B : AbelianMotives.Base`, zones `Z'` of `B.L`, sites `S` over
   `Z'.D`, system `W` and `I : W.In S`, some element of `W` has nonzero height. It is the case `q = 1/2`, `t = 1` of
@@ -55,7 +55,8 @@ compiled again by us; they are described after the list.
   a `Pack` (`pack277`) and the single-object test from the library's `Stage.chebotarev` (`single277`); and the
   library's `second_bar`, `radial_le` and `radial_eq` have versions (`second_bar_galois`, `radial_le_galois`,
   `radial_eq_galois`) with the Galois hypothesis in place of the one-place hypothesis. The library's own three lemmas
-  are unchanged and still carry the one-place hypothesis. We found no error in the written proof. It imports
+  are unchanged and still carry the one-place hypothesis. We found no error in the written proof. The same statement
+  without the Galois hypothesis is skippyssk's (`../skippyssk-GLN-277/NonGalois277.lean`). `Galois277.lean` imports
   itzikgolo's `Pack277.lean` and, through it, `Orbit277.lean` (both unmodified), our `GapConj.lean` and
   `../../LegsToOne.lean`. Byte-identical to the Lean block in our reply
   https://github.com/constantterm/gln/issues/277#issuecomment-8287070163 .
