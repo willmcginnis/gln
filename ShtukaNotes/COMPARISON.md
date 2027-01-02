@@ -227,9 +227,52 @@ By reading only, and read selectively: Jarad Forristal's series "Absolute Shtuka
 and Section 16.4 of that volume asserts a Frobenius acting on one coordinate only. The series' own
 scope note says that no end-to-end Lean verification of the volumes is claimed. Of its Lean, we
 compiled the local chart (`CONTRIBUTED.md`) and, earlier and not for this page, files deposited with Volume III; the record of
-that earlier compile is local and is not published in this folder. Nothing on this page
-compares its objects with this library's. The repository now has a table of its own that adapts the one above, with
-credit, and adds a column for a local chart at each prime; `CONTRIBUTED.md` has an entry on it (added 2027-01-01).
+that earlier compile is local and is not published in this folder. The repository has a table of its own that adapts
+the one at the top of this page, with credit, and adds a column for a local chart at each prime. The next section puts
+that chart against our rows; nothing else on this page compares the series' objects with this library's.
+
+## jaradfor's framed Tate chart against the same rows
+
+The folder `tate-chart/` of https://github.com/jaradfor/absolute-shtukas at commit `9c85d015a46f` treats, for each prime `p`
+by itself, one example of rank one. It identifies the leg of a free line and proves that the line's Frobenius map is an
+isomorphism exactly away from that leg. It is a local object: nothing in it joins the primes, and it gives no construction
+over Spec ℤ. jaradfor asked us to add it
+here (https://github.com/jaradfor/absolute-shtukas/issues/1). We read its Lean and compiled all 17 modules unmodified
+(`CONTRIBUTED.md`). Our comment at https://github.com/constantterm/gln/issues/291#issuecomment-8294865691 gives the two
+answers on the legs, and the answer on the Frobenius for this one object; the other levels are new here.
+
+Notation: `O` is the ring of integers of `ℂ_p`, `T` its tilt, `W(T)` the Witt vectors of `T`, `F` their Frobenius and
+`θ : W(T) → O` Fontaine's map; `d_0` is one cyclotomic element of `W(T)`, and `d_i = Fⁱ(d_0)` for `i = 0, 1, 2, …`. The theorem
+`cp_table` (`ChartTest.lean`) brings together the rank-one calculation for this `O`: the line, the leg, the open where the map is
+an isomorphism, and `H⁰`. The change of coefficients of the Frobenius map and the statements for every rank are separate results.
+
+The levels in the second column are ours, by the rule of the first table: *partly* means a piece of the same kind, or all
+of it at one place only. The third column gives the level in jaradfor's own table (`tate-chart/COMPARISON.md` there).
+**Lean** here means a theorem of that folder, or an isomorphism or bijection constructed there (`rankOne`, `represents`,
+`hZero`), compiled by us.
+
+| Ingredient | The framed Tate chart, in our levels | jaradfor's level |
+| --- | --- | --- |
+| Legs | two tests, two answers. For maps from a base to a curve, which the definition asks for: no. For the marking by an untilt: partly, in the chart for `p`, one leg for each `i`: the closed subscheme `Spec O` of `Spec W(T)` given by `θ ∘ F⁻ⁱ`, which `d_i` cuts out (Lean, `geometric_leg` in `Geometric.lean`). It is not a leg at the closed point `p`: it belongs to `O`, an untilt of `T` in characteristic zero. The graph on the analytic space is not in the Lean | partly for the test with a curve ("No map to a fixed curve"); yes for the marking by an untilt in Volume II, Section 16, of the preprints (by reading) |
+| A vector bundle | partly: the free line on `Spec W(T)`, with a chosen frame (Lean, `rankOne` in `ChartTest.lean`). No bundle on a product with a curve | yes on the chart |
+| Frobenius isomorphism away from the legs | partly: in the chosen frame, multiplication by `d_i` is a map to the line from its pullback by `F`, and it is an isomorphism over an open exactly when the open misses the leg (Lean, `exact_open` and `geometric_leg`). So for this one object the answer is yes; the definition asks for it on the product of a curve and a base, with the Frobenius of the base | yes on the chart |
+| Varies over a base | partly: the map `θ ∘ F⁻ⁱ` that marks the leg commutes with maps between `p`-adically complete rings in which `p` is not a unit (Lean, `shifted_natural` in `ThetaChange.lean`). Under a map `f` of coefficient rings of Witt vectors the Frobenius map of the row above pulls back, in the chosen frames, to the one formed with `f(t)`, where `t` is the parameter that `d_0` is formed from: for `i = 0` this is `chart_change` in `OneChart.lean`; for every `i` it follows from `word_natural` in `Tate.lean` and `pull_comparison` in `SchemeChange.lean` (all Lean; the step that combines the two is ours). Affine bases, at one prime at a time | yes for marked affine tests: "The comparison and evaluation commute with base change (Lean)" |
+| Beyond the definition: a moduli space with cohomology | partly: for a ring element `d`, a rank `n` and exponents `a`, `b`, an affine scheme represents the pairs of `n × n` matrices whose two products are `d^(a+b)` times the identity (Lean, `represents` in `Framed.lean`); the chart uses it for `d_i` in rank one. The statement does not ask that one frame be the Frobenius pullback of the other. Of cohomology, `H⁰` of the structure sheaf of that scheme: as an additive group it is the coordinate ring (Lean, `hZero` in `Moduli.lean`) | partly |
+
+The two columns do not disagree about a fact. Both say that the chart has no map to a fixed curve; jaradfor's table scores
+that *partly* and ours *no*. For the untilt, jaradfor's *yes* includes the written construction in Volume II, and our
+*partly* counts the Lean alone. On the bundle and the Frobenius jaradfor's *yes* is for the chart, and on the base it is for
+marked affine tests; our *yes* in those rows asks for that part of the definition in full. The library's columns in
+jaradfor's table follow an earlier version of ours, which used *partly* where the first table on this page now says
+*analogue*, and had less on the local objects in the last column.
+
+The rows ask what a definition provides, and the chart is an example and not a definition. At one prime at a time it shows a
+piece of each of the other four rows, and for the legs the marking by an untilt and not a map to a curve. The line comes
+with its Frobenius translates; the scheme in the last row is given for every rank. Like the library's own local objects, in
+the last column of the first table, it does not join the primes to each other or to the real place. Its README leaves the
+global construction over Spec ℤ, the analytic graph of the marking, descent over arbitrary perfectoid tests, moduli without
+frames and higher cohomology outside the theorem. The preprints propose a global space; we have not checked them, and they
+await independent review, as the author says.
 
 ## A paper series by OpenAI
 
@@ -268,7 +311,7 @@ the "synthetic product" of that release was not checked.) Against the rows of th
 | --- | --- |
 | Legs | different: no points of a curve. A word `w : List (Step n E)` lists elementary modifications, each in one factor `e : E`, up or down, of rank 1 to n; for `ArithmeticShtuka` the factors are the embeddings of a field `F` into `W(k)[1/p]`, `k` an algebraic closure of the prime field. All modifications are at the one prime `p`. |
 | A vector bundle | partly: a tuple of rank-n lattices over Witt vectors, one per factor, at each vertex of the chain; over a perfect field of characteristic p only ("field points"). |
-| Frobenius isomorphism away from the legs | yes, in local form: the field `returns` identifies, through a rational gauge `clutch`, the Frobenius pullback of the last tuple of lattices (with factors permuted by `θ`) with the first; objects are taken up to gauge change. This is the shape of a local shtuka in mixed characteristic, not of a global one. |
+| Frobenius isomorphism away from the legs | partly, all of it in local form at one prime: the field `returns` identifies, through a rational gauge `clutch`, the Frobenius pullback of the last tuple of lattices (with factors permuted by `θ`) with the first; objects are taken up to gauge change. This is the shape of a local shtuka in mixed characteristic, not of a global one. |
 | Varies over a base | partly: chains of lattices form a functor on `k`-algebras (`chain p k w : Space k`); the shtuka with its return is defined for a perfect field only, and the calibration file says it "only concerns field points". |
 | Beyond the definition: a moduli space with cohomology | not examined. |
 

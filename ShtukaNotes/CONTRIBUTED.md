@@ -239,7 +239,7 @@ II and V). Of the repository's Lean, the chart below was compiled by us (2027-01
   rank-one comparison it defines is invertible on an open exactly when the open misses that locus. It is local at `p`; its
   README leaves the global construction over Spec ℤ outside the theorem.
 - Its five-column table of shtukas adapts the table of our `COMPARISON.md`, with credit, and adds a column for its own
-  Tate chart.
+  Tate chart. `COMPARISON.md` sets that chart against the same rows in our levels, beside jaradfor's.
 - Their claim, not checked by us: Volume V, Theorem B, is offered as a counterexample to Conjecture 13.7 of Scholze's
   "Gestalten" lectures. By the author's own account the consequence for the conjecture is conditional: the intended moduli
   object has to classify the family constructed there, and its comparison map has to carry a law.
