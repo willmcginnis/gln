@@ -6,7 +6,7 @@ Archive: https://github.com/user-attachments/files/37090831/GLN-277.zip
 
 SHA-256 of the ZIP as downloaded: `80681fff0741d5777f205287faaa9f3e623f76c67831d007a39a545983f0dd0b`
 
-Licence: the archive holds the library's Apache-2.0 licence (LICENSE) and a NOTICE, and no separate statement about the author's own additions. We read it as Apache-2.0 throughout, and asked in our reply, https://github.com/constantterm/gln/issues/277#issuecomment-8295163963 , to be told if that is wrong. No answer as of 2027-01-02 01:35 UTC; if the author says otherwise, the two files come out.
+Licence: the archive holds the library's Apache-2.0 licence (LICENSE) and a NOTICE, and no separate statement about the author's own additions. We asked in our reply, https://github.com/constantterm/gln/issues/277#issuecomment-8295163963 , and the author agreed on 2027-01-02 02:59 UTC, https://github.com/constantterm/gln/issues/277#issuecomment-8297355112 : `NonGalois277.lean` and `Consumer277.lean` may be included unchanged, with the existing NOTICE and credit to Skippyssk.
 
 The author's files here are unmodified copies from that archive. This `SOURCE.md` is ours. Carried: NonGalois277.lean, Consumer277.lean, LICENSE, NOTICE, README.md, SHA256SUMS.
 

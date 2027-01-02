@@ -85,7 +85,22 @@ Added later on 2027-01-02, by reading only: in `COMPARISON.md`, which clauses of
 `IsShtuka`, and what the library's condition `AreFrobenius` asks of elements at the places of a number field; in `CONTRIBUTED.md`, Przemyslaw Chojecki's arithmetic Frobenius
 modules against Definition 2.5. Compiled here on the same day: the 17 Lean modules of jaradfor's local chart (`CONTRIBUTED.md`).
 
+**Read again by other programs.** Each of the 58 Lean files at the top level of this folder and in
+`Contributed/ours-on-top/` was replayed in Lean's own kernel with `leanchecker`, without an error. For the 30 files named
+below, the theorems of the file were also exported with `lean4export`, together with every declaration that they use, and
+read by three other checkers: nanoda, con-leche, and con-ron. All three accepted every export. The other 28 files were
+only replayed. An acceptance concerns the proofs; it does not say that a statement means what its summary here says. The
+30 files are
+`AgreeThenSeparate`, `BaseNonzero`, `DerivedFlagsClosed`, `FrobeniusAgreementRigid`, `Galois277`, `LegHeightDegrees`,
+`LegHeightFar`, `LegHeightNoGo`, `LegRelation`, `LegsAgreeOnConstants`, `LegsDiffer`, `LegsProduct`, `LegsRankOne`,
+`LegsToOne`, `MarkedLegs`, `ModuleStructureForced`, `Moved`, `NonzeroShtukaNumbers`, `PartialFrobenius`,
+`PositivityOne`, `RankOne`, `ShtukaConditionGeneral`, `SiteLawSaturated`, `SqTwoFactor`, `ThetaReturn`, `TwoFlows`,
+`ZeroHeight`, `ZeroHeightCurve`, `ZeroHeightM84`, and `ZeroHeightReductions`.
+
 The Lean and its comments were written by AI models (Claude). No number theorist has read them.
+Will McGinnis, whose folder this is, does not claim to be an expert. Expert opinion, direction, bug reports, and pointers
+are very welcome, for example as an issue at https://github.com/willmcginnis/shtukas-over-z/issues , and are worked in as
+soon as possible.
 These paragraphs are about the files at the top level of this folder. `Contributed/` holds other people's files, each
 folder with its author, source and licence. Two of those files are also carried with one line changed by us, in `patched-by-us/`, and
 `ours-on-top/` holds twelve Lean files of ours and two written by another AI model at our request; `CONTRIBUTED.md` records the contributed-file checks, and

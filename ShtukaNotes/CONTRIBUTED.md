@@ -327,14 +327,15 @@ https://github.com/constantterm/gln/issues/277#issuecomment-8285731087 (all 2027
 - Compiled, not assessed: `Completion.lean` and `Satake.lean`, an analytic comparison that the three comments above do
   not cite. Nothing about them is restated here.
 
-## skippyssk: leg generation over every number field (issue 277, 2027-01-02 00:19 UTC), Apache-2.0 as we read it, confirmation requested
+## skippyssk: leg generation over every number field (issue 277, 2027-01-02 00:19 UTC), Apache-2.0 as we read it; carried with the author's consent
 
 Source: https://github.com/constantterm/gln/issues/277#issuecomment-8294523177 . Folder:
 `Contributed/skippyssk-GLN-277/`. Our reply: https://github.com/constantterm/gln/issues/277#issuecomment-8295163963
 (2027-01-02 00:55 UTC). The author's `NOTICE` says that the proof adapts library proofs, builds on itzikgolo's Galois
 argument and our implementation of it, and was developed with OpenAI Codex. The archive holds the library's Apache-2.0
-licence and no separate statement about the author's own additions. We read it as covering them and asked in our reply to be
-told if that is wrong; no answer yet.
+licence and no separate statement about the author's own additions. We asked, and the author agreed (2027-01-02 02:59 UTC,
+https://github.com/constantterm/gln/issues/277#issuecomment-8297355112 ): `NonGalois277.lean` and `Consumer277.lean` may be here
+unchanged, with the existing NOTICE and credit to Skippyssk.
 
 - Compiled here, unmodified: all six Lean files of the archive, with Lean 4.34.1 against the library at 9924a353; no
   errors; 67 axiom reports, standard axioms. `leanchecker` passes on `NonGalois277` and `Consumer277`. Four of the six
@@ -387,8 +388,8 @@ We read the comment; we checked none of it and did not compile the dossier's Lea
 
 ## liuboyangaa: arithmetic return comparison (a repository, not posted on an upstream issue; 2027-01-01 and 2027-01-02). Linked, not carried
 
-Source: https://github.com/liuboyangaa/arithmetic-return-comparison at commit `affc2248` (2027-01-02 00:23 UTC; later
-commits not read). Nothing carried: the repository declares no licence. Read, not compiled, and read selectively: its
+Source: https://github.com/liuboyangaa/arithmetic-return-comparison at commit `affc2248` (2027-01-02 00:23 UTC; of the
+later commits, up to `983276e9`, only the README and `Gaussian/PlainSeparation.lean` were read). Nothing carried: the repository declares no licence. Read, not compiled, and read selectively: its
 README, its verification record and some statements under `Gaussian/`.
 
 - What it is about: Lean that imports this library and compares return groups at a prime between the library's
@@ -409,6 +410,12 @@ README, its verification record and some statements under `Gaussian/`.
   `leg`, `leg₁`, `leg₂`, `TwoFactor`).
 - We asked about a licence there: https://github.com/liuboyangaa/arithmetic-return-comparison/issues/1 (2027-01-01
   17:44 UTC).
+- Read, not compiled, at `983276e9`: `no_plain_equivalence` and `no_bundle_equivalence` (`Gaussian/PlainSeparation.lean`).
+  For a `World` of this library and the interface `Relative` for the other side, the categories of coherent objects are not
+  equivalent, nor are the generic categories, not even contravariantly; with one more hypothesis the categories of bundles
+  are not equivalent either. Equivalence is meant as plain categories: it need not keep tensor products, ranks, or markings.
+  The other side is an interface whose hypotheses stand for what the paper constructs. The README still says that full
+  geometric equivalence remains open.
 
 ## Natsuki Yamaguchi (GitHub `CYBELYSIA`, Copull.ai): a conditional threshold lemma (issue 238, 2026-12-31 23:10 UTC). Linked, not carried
 
@@ -545,7 +552,9 @@ entry says a text does is that text's own account.
   `63a947c4ee01`, page `docs/record/the-step.md` and the definitions it names). Lean with definitions of its own called shtukas,
   for example `RH.AbsoluteShtuka.AbsShtuka`: two subgroups that meet in finite index, with equal indices that are powers of one prime, and an equation between
   counts and Frobenius traces. Its leg is a prime number and its Frobenius an equation on eigenvalues, not a map on a
-  bundle. We have not compared it with this library's objects.
+  bundle. We have not compared it with this library's objects. A later page there, `docs/record/the-map.md` (read at commit
+  `db7b2c4d837b`), reads `ShtukaOf`, `TheoremC`, and `RepresentationHasShtuka` of this library; what it says of their clauses agrees with
+  the source as we read it, and it concludes that the two objects share a name and that nothing yet carries one into the other.
 - The Tau Ceti contributors, the folder `TauCeti/AlgebraicGeometry/Shtuka` of Tau Ceti
   (https://github.com/TauCetiProject/TauCeti/tree/390dc8c59edece4d42cf9ae8e2f84dad640013c3/TauCeti/AlgebraicGeometry/Shtuka ,
   Apache-2.0). Lean definitions of global shtukas for GL_n over a curve over a finite field, with legs as points of the

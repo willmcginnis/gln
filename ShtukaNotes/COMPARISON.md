@@ -76,7 +76,9 @@ the Arthur-type theorems and that `Results.Main` does not import them. The obser
 measured it on the import graph (end of this page). A second, longer document from the same project, also AI-written at his request by its own title page, "The
 Langlands program over number fields: ideas and structure of the proofs" (version 0.7.3, dated 1 January 2027, for the
 same commit; https://www.math.uwaterloo.ca/~mrubinst/langlands_gln/GLN-proofs.pdf ; SHA-256
-`462848376f5c8d0633d216ec445729fa2db1f67d3e04127ef4e47e58794e2607`), has a table of what the source calls a shtuka
+`462848376f5c8d0633d216ec445729fa2db1f67d3e04127ef4e47e58794e2607`; the file there is now version 0.7.4, SHA-256
+`f9b56100cc6180449fb9f1cea47a3ff69acd341bf0a9456710bbea5bba4b5808`, and a comparison of the two texts showed no change in
+what is said below), has a table of what the source calls a shtuka
 (its Table 1, with file references in its Appendix A.3). Read against this page: it rates the shtuka of a
 representation "A weak analogy" and the local shtukas as the closest; of `ShtukaCondition` and of the axiom list
 `Shtuka` it says it found no theorem that uses either; and it names two objects that this page did not have, a
